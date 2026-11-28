@@ -56,7 +56,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, type Dirent, statSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import type { GlyphIndex } from "../../src/types.ts";
 import {
@@ -356,13 +356,72 @@ interface RunRecord {
 	repository: string;
 	checkout: string;
 	pin: string;
-	dist: string;
-	distSha256: string;
+	/** "fresh" scored the index this invocation's glyph run wrote; "file" scored --index. */
+	indexMode: "fresh" | "file";
+	indexPath: string;
+	indexSha256: string;
+	/** Null in --index mode, where no bundle is run. */
+	dist: string | null;
+	distSha256: string | null;
 	glyphCommit: string | null;
 	indexFiles: number;
 	indexSymbols: number;
 	indexSites: number;
 	score: BlindScore;
+}
+
+function lineReader(checkout: string): (file: string, line: number) => string | undefined {
+	const cache = new Map<string, string[]>();
+	return (file, line) => {
+		let lines = cache.get(file);
+		if (lines === undefined) {
+			try {
+				lines = readFileSync(join(checkout, file), "utf8").split("\n");
+			} catch {
+				lines = [];
+			}
+			cache.set(file, lines);
+		}
+		return lines[line - 1];
+	};
+}
+
+/** Score, then refuse (exit 6) on an unreadable site name or a missing target symbol. */
+function scoreOrRefuse(index: GlyphIndex, labels: BlindLabels, checkout: string): BlindScore | number {
+	const score = scoreBlind(index, labels, { lineOf: lineReader(checkout) });
+	if (score.unreadableSites > 0) {
+		process.stderr.write(
+			`score-blind: ${score.unreadableSites} drawn site(s) have no readable name at their column; refusing to score\n`,
+		);
+		return 6;
+	}
+	if (score.missingSymbols.length > 0) {
+		process.stderr.write(`score-blind: MISSING SYMBOL(S) at declaration site: ${score.missingSymbols.join("; ")}\n`);
+		return 6;
+	}
+	return score;
+}
+
+function emit(record: RunRecord, json: boolean): void {
+	const score = record.score;
+	if (json) {
+		process.stdout.write(`${JSON.stringify(record, null, 1)}\n`);
+		return;
+	}
+	const fmt = (x: number | null): string => (x === null ? "n/a" : x.toFixed(4));
+	const source = record.indexMode === "file" ? "from --index file" : "from the fresh run";
+	const lines = [
+		`${score.repository}: drawn ${score.drawn} (true ${score.trueSites}, false ${score.falseSites}, excluded ${score.excludedSites})`,
+		`  index (${source}): ${record.indexFiles} files, ${record.indexSymbols} symbols, ${record.indexSites} sites; sha256 ${record.indexSha256}; seeded targets ${score.seededTargets}`,
+		`  recall ${score.recallFound}/${score.recallDenominator} = ${fmt(score.recall)} (95% Wilson ${fmt(score.wilsonLower)}-${fmt(score.wilsonUpper)})`,
+		`  precision ${score.precisionFound}/${score.precisionDenominator} = ${fmt(score.precision)}`,
+		`  same-line same-name drawn sites (file:line limit): ${score.sameLineSameNameSites}; unreadable site names: ${score.unreadableSites}`,
+		`  categories ${Object.entries(score.perCategory)
+			.map(([k, b]) => `${k} ${b.found}/${b.total}`)
+			.join(", ")}`,
+		`  recall_ok ${score.recallOk}, wilson_ok ${score.wilsonOk}, precision_ok ${score.precisionOk}, PASS ${score.pass}`,
+	];
+	process.stdout.write(`${lines.join("\n")}\n`);
 }
 
 function main(): number {
@@ -376,13 +435,16 @@ function main(): number {
 			symbol: { type: "string" },
 			file: { type: "string" },
 			cache: { type: "string" },
+			index: { type: "string" },
+			"index-sha256": { type: "string" },
 			"glyph-commit": { type: "string" },
 			json: { type: "boolean" },
 		},
 		allowPositionals: false,
 	});
 	const v = parsed.values;
-	for (const required of ["checkout", "pin", "labels", "dist", "dist-sha256", "symbol"] as const) {
+
+	for (const required of ["checkout", "pin", "labels"] as const) {
 		if (v[required] === undefined || v[required] === "") {
 			process.stderr.write(`score-blind: missing --${required}\n`);
 			return 6;
@@ -391,18 +453,48 @@ function main(): number {
 	const checkout = v.checkout as string;
 	const pin = v.pin as string;
 	const labelsPath = v.labels as string;
-	const dist = v.dist as string;
-	const distSha256 = v["dist-sha256"] as string;
-	const symbol = v.symbol as string;
+	const indexMode = v.index !== undefined && v.index !== "";
 
-	if (!existsSync(dist)) {
-		process.stderr.write(`score-blind: dist not found: ${dist}\n`);
-		return 6;
-	}
-	const actualDist = sha256File(dist);
-	if (actualDist !== distSha256) {
-		process.stderr.write(`score-blind: dist sha256 ${actualDist} != ${distSha256}\n`);
-		return 6;
+	let distAbs: string | null = null;
+	let distSha256: string | null = null;
+	let indexPath: string | null = null;
+	if (indexMode) {
+		if (v["index-sha256"] === undefined || v["index-sha256"] === "") {
+			process.stderr.write("score-blind: --index needs --index-sha256\n");
+			return 6;
+		}
+		indexPath = v.index as string;
+		if (!existsSync(indexPath)) {
+			process.stderr.write(`score-blind: index not found: ${indexPath}\n`);
+			return 6;
+		}
+		const actual = sha256File(indexPath);
+		const expected = v["index-sha256"] as string;
+		if (actual !== expected) {
+			process.stderr.write(`score-blind: index sha256 ${actual} != ${expected}\n`);
+			return 6;
+		}
+	} else {
+		for (const required of ["dist", "dist-sha256", "symbol"] as const) {
+			if (v[required] === undefined || v[required] === "") {
+				process.stderr.write(`score-blind: missing --${required} (or pass --index)\n`);
+				return 6;
+			}
+		}
+		// Resolve the bundle to an absolute path BEFORE hashing and spawning: the
+		// spawn's cwd is the checkout, so a relative --dist would be read there
+		// (DEC-303 (a108) item 3).
+		distAbs = resolve(v.dist as string);
+		if (!existsSync(distAbs)) {
+			process.stderr.write(`score-blind: dist not found: ${distAbs}\n`);
+			return 6;
+		}
+		distSha256 = v["dist-sha256"] as string;
+		const actualDist = sha256File(distAbs);
+		if (actualDist !== distSha256) {
+			process.stderr.write(`score-blind: dist sha256 ${actualDist} != ${distSha256}\n`);
+			return 6;
+		}
 	}
 
 	const head = spawnSync("git", ["-C", checkout, "rev-parse", "HEAD"], { encoding: "utf8" });
@@ -428,6 +520,45 @@ function main(): number {
 		return 6;
 	}
 
+	if (indexMode && indexPath !== null) {
+		let index: unknown;
+		try {
+			index = JSON.parse(readFileSync(indexPath, "utf8"));
+		} catch (error) {
+			process.stderr.write(`score-blind: index unparsable: ${String(error)}\n`);
+			return 6;
+		}
+		if (!isIndexShape(index)) {
+			process.stderr.write("score-blind: index is missing files/symbols/sites arrays\n");
+			return 6;
+		}
+		if (index.sites.length === 0) {
+			process.stderr.write("score-blind: index read zero sites\n");
+			return 7;
+		}
+		const score = scoreOrRefuse(index, labels, checkout);
+		if (typeof score === "number") return score;
+		const record: RunRecord = {
+			repository: labels.repository,
+			checkout,
+			pin,
+			indexMode: "file",
+			indexPath,
+			indexSha256: sha256File(indexPath),
+			dist: null,
+			distSha256: null,
+			glyphCommit: v["glyph-commit"] ?? null,
+			indexFiles: index.files.length,
+			indexSymbols: index.symbols.length,
+			indexSites: index.sites.length,
+			score,
+		};
+		emit(record, v.json === true);
+		return 0;
+	}
+
+	// Fresh mode: run the shipped bundle over the checkout from an empty cache.
+	const symbol = v.symbol as string;
 	const cacheDir = v.cache !== undefined && v.cache !== "" ? v.cache : mkdtempSync(join(tmpdir(), "glyph-blind-"));
 	if (v.cache !== undefined) {
 		let before: string[] = [];
@@ -442,7 +573,7 @@ function main(): number {
 		}
 	}
 
-	const args = [dist, "--json", "--language", "python", "callers", symbol];
+	const args = [distAbs as string, "--json", "--language", "python", "callers", symbol];
 	if (v.file !== undefined && v.file !== "") args.push("--file", v.file);
 	const run = spawnSync("node", args, {
 		cwd: checkout,
@@ -468,9 +599,10 @@ function main(): number {
 		);
 		return 7;
 	}
+	const indexFile = jsonFiles[0] as string;
 	let index: unknown;
 	try {
-		index = JSON.parse(readFileSync(jsonFiles[0] as string, "utf8"));
+		index = JSON.parse(readFileSync(indexFile, "utf8"));
 	} catch (error) {
 		process.stderr.write(`score-blind: index unparsable: ${String(error)}\n`);
 		return 7;
@@ -484,36 +616,16 @@ function main(): number {
 		return 7;
 	}
 
-	const lineCache = new Map<string, string[]>();
-	const lineOf = (file: string, line: number): string | undefined => {
-		let lines = lineCache.get(file);
-		if (lines === undefined) {
-			try {
-				lines = readFileSync(join(checkout, file), "utf8").split("\n");
-			} catch {
-				lines = [];
-			}
-			lineCache.set(file, lines);
-		}
-		return lines[line - 1];
-	};
-	const score = scoreBlind(index, labels, { lineOf });
-	if (score.unreadableSites > 0) {
-		process.stderr.write(
-			`score-blind: ${score.unreadableSites} drawn site(s) have no readable name at their column; refusing to score\n`,
-		);
-		return 6;
-	}
-	if (score.missingSymbols.length > 0) {
-		process.stderr.write(`score-blind: MISSING SYMBOL(S) at declaration site: ${score.missingSymbols.join("; ")}\n`);
-		return 6;
-	}
-
+	const score = scoreOrRefuse(index, labels, checkout);
+	if (typeof score === "number") return score;
 	const record: RunRecord = {
 		repository: labels.repository,
 		checkout,
 		pin,
-		dist,
+		indexMode: "fresh",
+		indexPath: indexFile,
+		indexSha256: sha256File(indexFile),
+		dist: distAbs,
 		distSha256,
 		glyphCommit: v["glyph-commit"] ?? null,
 		indexFiles: index.files.length,
@@ -521,24 +633,7 @@ function main(): number {
 		indexSites: index.sites.length,
 		score,
 	};
-
-	if (v.json === true) {
-		process.stdout.write(`${JSON.stringify(record, null, 1)}\n`);
-	} else {
-		const fmt = (x: number | null): string => (x === null ? "n/a" : x.toFixed(4));
-		const lines = [
-			`${score.repository}: drawn ${score.drawn} (true ${score.trueSites}, false ${score.falseSites}, excluded ${score.excludedSites})`,
-			`  index: ${index.files.length} files, ${index.symbols.length} symbols, ${index.sites.length} sites; seeded targets ${score.seededTargets}`,
-			`  recall ${score.recallFound}/${score.recallDenominator} = ${fmt(score.recall)} (95% Wilson ${fmt(score.wilsonLower)}-${fmt(score.wilsonUpper)})`,
-			`  precision ${score.precisionFound}/${score.precisionDenominator} = ${fmt(score.precision)}`,
-			`  same-line same-name drawn sites (file:line limit): ${score.sameLineSameNameSites}; unreadable site names: ${score.unreadableSites}`,
-			`  categories ${Object.entries(score.perCategory)
-				.map(([k, b]) => `${k} ${b.found}/${b.total}`)
-				.join(", ")}`,
-			`  recall_ok ${score.recallOk}, wilson_ok ${score.wilsonOk}, precision_ok ${score.precisionOk}, PASS ${score.pass}`,
-		];
-		process.stdout.write(`${lines.join("\n")}\n`);
-	}
+	emit(record, v.json === true);
 	return 0;
 }
 
