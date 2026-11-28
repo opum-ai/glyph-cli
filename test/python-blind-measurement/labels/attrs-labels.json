@@ -1,0 +1,1009 @@
+{
+ "repository": "attrs",
+ "package": "src/attr",
+ "seed": "gcli143-blind-draw-1",
+ "orderKey": "sha256(seed + file + ':' + line + ':' + column)",
+ "drawUnit": "call site",
+ "stoppingRule": "62 true sites",
+ "siteCount": 273,
+ "stopDrawIndex": 69,
+ "drawnSites": 69,
+ "trueSites": 62,
+ "falseSites": 7,
+ "excludedSites": 0,
+ "labels": [
+  {
+   "drawIndex": 1,
+   "file": "src/attr/_make.py",
+   "line": 1591,
+   "column": 21,
+   "src": "builder.add_hash()",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1070,
+    "column": 9,
+    "qual": "_ClassBuilder.add_hash"
+   }
+  },
+  {
+   "drawIndex": 2,
+   "file": "src/attr/validators.py",
+   "line": 391,
+   "column": 49,
+   "src": "value_validator = attrib(validator=optional(is_callable()))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/validators.py",
+    "line": 317,
+    "column": 5,
+    "qual": "is_callable"
+   }
+  },
+  {
+   "drawIndex": 3,
+   "file": "src/attr/filters.py",
+   "line": 63,
+   "column": 25,
+   "src": "cls, names, attrs = _split_what(what)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/filters.py",
+    "line": 10,
+    "column": 5,
+    "qual": "_split_what"
+   }
+  },
+  {
+   "drawIndex": 4,
+   "file": "src/attr/setters.py",
+   "line": 11,
+   "column": 5,
+   "src": "def pipe(*setters):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 5,
+   "file": "src/attr/_make.py",
+   "line": 195,
+   "column": 21,
+   "src": "converter = pipe(*converter)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 3404,
+    "column": 5,
+    "qual": "pipe"
+   }
+  },
+  {
+   "drawIndex": 6,
+   "file": "src/attr/validators.py",
+   "line": 491,
+   "column": 12,
+   "src": "return _NumberValidator(val, \"<\", operator.lt)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/validators.py",
+    "line": 462,
+    "column": 7,
+    "qual": "_NumberValidator"
+   }
+  },
+  {
+   "drawIndex": 7,
+   "file": "src/attr/_make.py",
+   "line": 3447,
+   "column": 49,
+   "src": "t = _AnnotationExtractor(converters[0]).get_first_param_type()",
+   "label": "true",
+   "category": "C",
+   "target": {
+    "file": "src/attr/_compat.py",
+    "line": 53,
+    "column": 9,
+    "qual": "_AnnotationExtractor.get_first_param_type"
+   }
+  },
+  {
+   "drawIndex": 8,
+   "file": "src/attr/_next_gen.py",
+   "line": 627,
+   "column": 5,
+   "src": "def asdict(inst, *, recurse=True, filter=None, value_serializer=None):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 9,
+   "file": "src/attr/_make.py",
+   "line": 1583,
+   "column": 21,
+   "src": "builder.add_eq()",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1150,
+    "column": 9,
+    "qual": "_ClassBuilder.add_eq"
+   }
+  },
+  {
+   "drawIndex": 10,
+   "file": "src/attr/_make.py",
+   "line": 474,
+   "column": 46,
+   "src": "_OBJ_SETATTR.__get__(a)(\"alias\", _default_init_alias_for(a.name))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 2451,
+    "column": 5,
+    "qual": "_default_init_alias_for"
+   }
+  },
+  {
+   "drawIndex": 11,
+   "file": "src/attr/_make.py",
+   "line": 630,
+   "column": 15,
+   "src": "f\"evolve() takes 1 positional argument, but {len(args)} were given\"",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 12,
+   "file": "src/attr/converters.py",
+   "line": 114,
+   "column": 13,
+   "src": "def default_if_none_converter(val):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 13,
+   "file": "src/attr/_make.py",
+   "line": 2343,
+   "column": 45,
+   "src": "names_for_globals[converter._get_global_name(a.name)] = (",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 3198,
+    "column": 9,
+    "qual": "Converter._get_global_name"
+   }
+  },
+  {
+   "drawIndex": 14,
+   "file": "src/attr/_make.py",
+   "line": 2159,
+   "column": 16,
+   "src": "if _is_slot_attr(attr_name, base_attr_map):",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 2022,
+    "column": 5,
+    "qual": "_is_slot_attr"
+   }
+  },
+  {
+   "drawIndex": 15,
+   "file": "src/attr/validators.py",
+   "line": 385,
+   "column": 12,
+   "src": "return _DeepIterable(member_validator, iterable_validator)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/validators.py",
+    "line": 334,
+    "column": 7,
+    "qual": "_DeepIterable"
+   }
+  },
+  {
+   "drawIndex": 16,
+   "file": "src/attr/_make.py",
+   "line": 2175,
+   "column": 61,
+   "src": "return f\"_inst_dict['{attr_name}'] = {converter._fmt_converter_call(attr_name, value_var)}\"",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 3205,
+    "column": 9,
+    "qual": "Converter._fmt_converter_call"
+   }
+  },
+  {
+   "drawIndex": 17,
+   "file": "src/attr/converters.py",
+   "line": 48,
+   "column": 11,
+   "src": "xtr = _AnnotationExtractor(converter)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_compat.py",
+    "line": 37,
+    "column": 7,
+    "qual": "_AnnotationExtractor"
+   }
+  },
+  {
+   "drawIndex": 18,
+   "file": "src/attr/_make.py",
+   "line": 3081,
+   "column": 14,
+   "src": "ClassProps = _add_eq(_add_repr(ClassProps, attrs=_cas), attrs=_cas)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1835,
+    "column": 5,
+    "qual": "_add_eq"
+   }
+  },
+  {
+   "drawIndex": 19,
+   "file": "src/attr/_make.py",
+   "line": 1480,
+   "column": 31,
+   "src": "is_frozen = frozen or _has_frozen_base_class(cls)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1626,
+    "column": 5,
+    "qual": "_has_frozen_base_class"
+   }
+  },
+  {
+   "drawIndex": 20,
+   "file": "src/attr/_make.py",
+   "line": 1843,
+   "column": 5,
+   "src": "_compile_and_eval(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 217,
+    "column": 5,
+    "qual": "_compile_and_eval"
+   }
+  },
+  {
+   "drawIndex": 21,
+   "file": "src/attr/_make.py",
+   "line": 2682,
+   "column": 53,
+   "src": ") is None or state_dict.get(\"alias\") == _default_init_alias_for(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 2451,
+    "column": 5,
+    "qual": "_default_init_alias_for"
+   }
+  },
+  {
+   "drawIndex": 22,
+   "file": "src/attr/_version_info.py",
+   "line": 68,
+   "column": 16,
+   "src": "return astuple(self)[: len(other)], other",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_funcs.py",
+    "line": 230,
+    "column": 5,
+    "qual": "astuple"
+   }
+  },
+  {
+   "drawIndex": 23,
+   "file": "src/attr/_make.py",
+   "line": 2137,
+   "column": 44,
+   "src": "return f\"self.{attr_name} = {converter._fmt_converter_call(attr_name, value_var)}\"",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 3205,
+    "column": 9,
+    "qual": "Converter._fmt_converter_call"
+   }
+  },
+  {
+   "drawIndex": 24,
+   "file": "src/attr/_make.py",
+   "line": 2657,
+   "column": 26,
+   "src": "\"alias\", _default_init_alias_for(new.name)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 2451,
+    "column": 5,
+    "qual": "_default_init_alias_for"
+   }
+  },
+  {
+   "drawIndex": 25,
+   "file": "src/attr/_make.py",
+   "line": 806,
+   "column": 14,
+   "src": "self._eval_snippets()",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 782,
+    "column": 9,
+    "qual": "_ClassBuilder._eval_snippets"
+   }
+  },
+  {
+   "drawIndex": 26,
+   "file": "src/attr/_make.py",
+   "line": 3256,
+   "column": 13,
+   "src": "Converter = _add_hash(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1716,
+    "column": 5,
+    "qual": "_add_hash"
+   }
+  },
+  {
+   "drawIndex": 27,
+   "file": "src/attr/validators.py",
+   "line": 695,
+   "column": 57,
+   "src": "needing to create inverted variants, for example, ``not_(in_(...))``.",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 28,
+   "file": "src/attr/_make.py",
+   "line": 1182,
+   "column": 21,
+   "src": "_lazy_is_generator(on_setattr),",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_compat.py",
+    "line": 108,
+    "column": 5,
+    "qual": "_lazy_is_generator"
+   }
+  },
+  {
+   "drawIndex": 29,
+   "file": "src/attr/validators.py",
+   "line": 335,
+   "column": 41,
+   "src": "member_validator = attrib(validator=is_callable())",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/validators.py",
+    "line": 317,
+    "column": 5,
+    "qual": "is_callable"
+   }
+  },
+  {
+   "drawIndex": 30,
+   "file": "src/attr/validators.py",
+   "line": 231,
+   "column": 35,
+   "src": "return _OptionalValidator(_AndValidator(validator))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 3369,
+    "column": 7,
+    "qual": "_AndValidator"
+   }
+  },
+  {
+   "drawIndex": 31,
+   "file": "src/attr/_make.py",
+   "line": 1916,
+   "column": 21,
+   "src": "script, globs = _make_repr_script(attrs, ns)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1852,
+    "column": 5,
+    "qual": "_make_repr_script"
+   }
+  },
+  {
+   "drawIndex": 32,
+   "file": "src/attr/_make.py",
+   "line": 3456,
+   "column": 41,
+   "src": "rt = _AnnotationExtractor(last).get_return_type()",
+   "label": "true",
+   "category": "C",
+   "target": {
+    "file": "src/attr/_compat.py",
+    "line": 68,
+    "column": 9,
+    "qual": "_AnnotationExtractor.get_return_type"
+   }
+  },
+  {
+   "drawIndex": 33,
+   "file": "src/attr/_make.py",
+   "line": 2278,
+   "column": 21,
+   "src": "fmt_setter_with_converter(",
+   "label": "true",
+   "category": "N",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 2164,
+    "column": 13,
+    "qual": "_determine_setters.fmt_setter_with_converter"
+   }
+  },
+  {
+   "drawIndex": 34,
+   "file": "src/attr/_make.py",
+   "line": 2000,
+   "column": 15,
+   "src": "raise NotAnAttrsClassError(msg)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/exceptions.py",
+    "line": 47,
+    "column": 7,
+    "qual": "NotAnAttrsClassError"
+   }
+  },
+  {
+   "drawIndex": 35,
+   "file": "src/attr/_make.py",
+   "line": 3220,
+   "column": 24,
+   "src": "return f\"{self._get_global_name(attr_name)}({value_var}, attr_dict['{attr_name}'])\"",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 3198,
+    "column": 9,
+    "qual": "Converter._get_global_name"
+   }
+  },
+  {
+   "drawIndex": 36,
+   "file": "src/attr/_funcs.py",
+   "line": 134,
+   "column": 25,
+   "src": "_asdict_anything(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_funcs.py",
+    "line": 152,
+    "column": 5,
+    "qual": "_asdict_anything"
+   }
+  },
+  {
+   "drawIndex": 37,
+   "file": "src/attr/_make.py",
+   "line": 3349,
+   "column": 9,
+   "src": ") = _determine_attrs_eq_order(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1256,
+    "column": 5,
+    "qual": "_determine_attrs_eq_order"
+   }
+  },
+  {
+   "drawIndex": 38,
+   "file": "src/attr/validators.py",
+   "line": 50,
+   "column": 9,
+   "src": "disabled (bool): If `True`, disable running all validators.",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 39,
+   "file": "src/attr/validators.py",
+   "line": 654,
+   "column": 19,
+   "src": "converter=default_if_none(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/converters.py",
+    "line": 64,
+    "column": 5,
+    "qual": "default_if_none"
+   }
+  },
+  {
+   "drawIndex": 40,
+   "file": "src/attr/_make.py",
+   "line": 1598,
+   "column": 21,
+   "src": "builder.add_attrs_init()",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1125,
+    "column": 9,
+    "qual": "_ClassBuilder.add_attrs_init"
+   }
+  },
+  {
+   "drawIndex": 41,
+   "file": "src/attr/_make.py",
+   "line": 1844,
+   "column": 33,
+   "src": "script, globs, filename=_generate_unique_filename(cls, \"__eq__\")",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1634,
+    "column": 5,
+    "qual": "_generate_unique_filename"
+   }
+  },
+  {
+   "drawIndex": 42,
+   "file": "src/attr/_make.py",
+   "line": 2071,
+   "column": 34,
+   "src": "script, globs, annotations = _attrs_to_init_script(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 2187,
+    "column": 5,
+    "qual": "_attrs_to_init_script"
+   }
+  },
+  {
+   "drawIndex": 43,
+   "file": "src/attr/_make.py",
+   "line": 548,
+   "column": 23,
+   "src": "unique_filename = _generate_unique_filename(cls, \"getattr\")",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1634,
+    "column": 5,
+    "qual": "_generate_unique_filename"
+   }
+  },
+  {
+   "drawIndex": 44,
+   "file": "src/attr/_make.py",
+   "line": 1113,
+   "column": 20,
+   "src": "return evolve(*args, **changes)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 589,
+    "column": 5,
+    "qual": "evolve"
+   }
+  },
+  {
+   "drawIndex": 45,
+   "file": "src/attr/_make.py",
+   "line": 793,
+   "column": 13,
+   "src": "_generate_unique_filename(self._cls, \"methods\"),",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1634,
+    "column": 5,
+    "qual": "_generate_unique_filename"
+   }
+  },
+  {
+   "drawIndex": 46,
+   "file": "src/attr/_funcs.py",
+   "line": 104,
+   "column": 21,
+   "src": "_asdict_anything(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_funcs.py",
+    "line": 152,
+    "column": 5,
+    "qual": "_asdict_anything"
+   }
+  },
+  {
+   "drawIndex": 47,
+   "file": "src/attr/_make.py",
+   "line": 1313,
+   "column": 22,
+   "src": "eq, eq_key = decide_callable_or_boolean(eq)",
+   "label": "true",
+   "category": "N",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1293,
+    "column": 9,
+    "qual": "_determine_attrib_eq_order.decide_callable_or_boolean"
+   }
+  },
+  {
+   "drawIndex": 48,
+   "file": "src/attr/_cmp.py",
+   "line": 78,
+   "column": 26,
+   "src": "body[\"__lt__\"] = _make_operator(\"lt\", lt)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_cmp.py",
+    "line": 126,
+    "column": 5,
+    "qual": "_make_operator"
+   }
+  },
+  {
+   "drawIndex": 49,
+   "file": "src/attr/_make.py",
+   "line": 2310,
+   "column": 45,
+   "src": "names_for_globals[converter._get_global_name(a.name)] = (",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 3198,
+    "column": 9,
+    "qual": "Converter._get_global_name"
+   }
+  },
+  {
+   "drawIndex": 50,
+   "file": "src/attr/_make.py",
+   "line": 2353,
+   "column": 23,
+   "src": "+ fmt_setter(",
+   "label": "true",
+   "category": "N",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 2156,
+    "column": 13,
+    "qual": "_determine_setters.fmt_setter"
+   }
+  },
+  {
+   "drawIndex": 51,
+   "file": "src/attr/validators.py",
+   "line": 392,
+   "column": 51,
+   "src": "mapping_validator = attrib(validator=optional(is_callable()))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/validators.py",
+    "line": 317,
+    "column": 5,
+    "qual": "is_callable"
+   }
+  },
+  {
+   "drawIndex": 52,
+   "file": "src/attr/validators.py",
+   "line": 330,
+   "column": 12,
+   "src": "return _IsCallableValidator()",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/validators.py",
+    "line": 296,
+    "column": 7,
+    "qual": "_IsCallableValidator"
+   }
+  },
+  {
+   "drawIndex": 53,
+   "file": "src/attr/validators.py",
+   "line": 521,
+   "column": 12,
+   "src": "return _NumberValidator(val, \">=\", operator.ge)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/validators.py",
+    "line": 462,
+    "column": 7,
+    "qual": "_NumberValidator"
+   }
+  },
+  {
+   "drawIndex": 54,
+   "file": "src/attr/_make.py",
+   "line": 1577,
+   "column": 21,
+   "src": "builder.add_repr(repr_ns)",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1004,
+    "column": 9,
+    "qual": "_ClassBuilder.add_repr"
+   }
+  },
+  {
+   "drawIndex": 55,
+   "file": "src/attr/_make.py",
+   "line": 1202,
+   "column": 16,
+   "src": "if is_gen():",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "src/attr/_compat.py",
+    "line": 116,
+    "column": 9,
+    "qual": "is_gen"
+   }
+  },
+  {
+   "drawIndex": 56,
+   "file": "src/attr/_version_info.py",
+   "line": 80,
+   "column": 29,
+   "src": "us, them = self._ensure_tuple(other)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "src/attr/_version_info.py",
+    "line": 51,
+    "column": 9,
+    "qual": "VersionInfo._ensure_tuple"
+   }
+  },
+  {
+   "drawIndex": 57,
+   "file": "src/attr/validators.py",
+   "line": 647,
+   "column": 12,
+   "src": "return _SubclassOfValidator(type)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/validators.py",
+    "line": 613,
+    "column": 7,
+    "qual": "_SubclassOfValidator"
+   }
+  },
+  {
+   "drawIndex": 58,
+   "file": "src/attr/_make.py",
+   "line": 2899,
+   "column": 25,
+   "src": "_CountingAttr = _add_eq(_add_repr(_CountingAttr))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1909,
+    "column": 5,
+    "qual": "_add_repr"
+   }
+  },
+  {
+   "drawIndex": 59,
+   "file": "src/attr/_make.py",
+   "line": 3274,
+   "column": 28,
+   "src": "on_setattr=setters.pipe(setters.convert, setters.validate)``",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 60,
+   "file": "src/attr/_funcs.py",
+   "line": 297,
+   "column": 25,
+   "src": "astuple(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_funcs.py",
+    "line": 230,
+    "column": 5,
+    "qual": "astuple"
+   }
+  },
+  {
+   "drawIndex": 61,
+   "file": "src/attr/_make.py",
+   "line": 942,
+   "column": 33,
+   "src": "cd[\"__getattr__\"] = _make_cached_property_getattr(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 509,
+    "column": 5,
+    "qual": "_make_cached_property_getattr"
+   }
+  },
+  {
+   "drawIndex": 62,
+   "file": "src/attr/_make.py",
+   "line": 1490,
+   "column": 29,
+   "src": "eq = not is_exc and _determine_whether_to_implement(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1327,
+    "column": 5,
+    "qual": "_determine_whether_to_implement"
+   }
+  },
+  {
+   "drawIndex": 63,
+   "file": "src/attr/_make.py",
+   "line": 2369,
+   "column": 21,
+   "src": "fmt_setter_with_converter(",
+   "label": "true",
+   "category": "N",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 2164,
+    "column": 13,
+    "qual": "_determine_setters.fmt_setter_with_converter"
+   }
+  },
+  {
+   "drawIndex": 64,
+   "file": "src/attr/validators.py",
+   "line": 458,
+   "column": 12,
+   "src": "return _DeepMapping(key_validator, value_validator, mapping_validator)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/validators.py",
+    "line": 389,
+    "column": 7,
+    "qual": "_DeepMapping"
+   }
+  },
+  {
+   "drawIndex": 65,
+   "file": "src/attr/_make.py",
+   "line": 1507,
+   "column": 40,
+   "src": "if auto_detect is True and _has_own_attribute(cls, \"__hash__\"):",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 313,
+    "column": 5,
+    "qual": "_has_own_attribute"
+   }
+  },
+  {
+   "drawIndex": 66,
+   "file": "src/attr/_make.py",
+   "line": 1169,
+   "column": 25,
+   "src": "for meth in _make_order(self._cls, self._attrs)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1779,
+    "column": 5,
+    "qual": "_make_order"
+   }
+  },
+  {
+   "drawIndex": 67,
+   "file": "src/attr/_make.py",
+   "line": 1828,
+   "column": 20,
+   "src": "return attrs_to_tuple(self) >= attrs_to_tuple(other)",
+   "label": "true",
+   "category": "N",
+   "target": {
+    "file": "src/attr/_make.py",
+    "line": 1785,
+    "column": 9,
+    "qual": "_make_order.attrs_to_tuple"
+   }
+  },
+  {
+   "drawIndex": 68,
+   "file": "src/attr/validators.py",
+   "line": 70,
+   "column": 16,
+   "src": "return not get_run_validators()",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_config.py",
+    "line": 23,
+    "column": 5,
+    "qual": "get_run_validators"
+   }
+  },
+  {
+   "drawIndex": 69,
+   "file": "src/attr/_cmp.py",
+   "line": 82,
+   "column": 26,
+   "src": "body[\"__le__\"] = _make_operator(\"le\", le)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "src/attr/_cmp.py",
+    "line": 126,
+    "column": 5,
+    "qual": "_make_operator"
+   }
+  }
+ ]
+}

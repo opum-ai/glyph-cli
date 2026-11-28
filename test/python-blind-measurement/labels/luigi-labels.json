@@ -1,0 +1,1171 @@
+{
+ "repository": "luigi",
+ "package": "luigi",
+ "seed": "gcli143-blind-draw-1",
+ "orderKey": "sha256(seed + file + ':' + line + ':' + column)",
+ "drawUnit": "call site",
+ "stoppingRule": "62 true sites",
+ "siteCount": 2085,
+ "stopDrawIndex": 87,
+ "drawnSites": 87,
+ "trueSites": 62,
+ "falseSites": 24,
+ "excludedSites": 1,
+ "labels": [
+  {
+   "drawIndex": 1,
+   "file": "luigi/contrib/dataproc.py",
+   "line": 255,
+   "column": 27,
+   "src": "status = self._get_cluster_status()",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/dataproc.py",
+    "line": 230,
+    "column": 9,
+    "qual": "DeleteDataprocClusterTask._get_cluster_status"
+   }
+  },
+  {
+   "drawIndex": 2,
+   "file": "luigi/configuration/toml_parser.py",
+   "line": 76,
+   "column": 9,
+   "src": "def getboolean(self, section, option, default=NO_DEFAULT):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 3,
+   "file": "luigi/contrib/rdbms.py",
+   "line": 116,
+   "column": 25,
+   "src": "if not self._column_exists(cursor, column_name):",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/rdbms.py",
+    "line": 120,
+    "column": 9,
+    "qual": "_MetadataColumnsMixin._column_exists"
+   }
+  },
+  {
+   "drawIndex": 4,
+   "file": "luigi/contrib/dropbox.py",
+   "line": 313,
+   "column": 9,
+   "src": "def temporary_path(self):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 5,
+   "file": "luigi/worker.py",
+   "line": 442,
+   "column": 16,
+   "src": "return check_complete_cached(task, completion_cache)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/worker.py",
+    "line": 423,
+    "column": 5,
+    "qual": "check_complete_cached"
+   }
+  },
+  {
+   "drawIndex": 6,
+   "file": "luigi/contrib/batch.py",
+   "line": 137,
+   "column": 9,
+   "src": "def submit_job(self, job_definition, parameters, job_name=None, queue=None):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 7,
+   "file": "luigi/contrib/hive.py",
+   "line": 171,
+   "column": 20,
+   "src": "describe = run_hive_cmd(\"use {0}; describe {1}\".format(database, table))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/hive.py",
+    "line": 78,
+    "column": 5,
+    "qual": "run_hive_cmd"
+   }
+  },
+  {
+   "drawIndex": 8,
+   "file": "luigi/contrib/hadoop.py",
+   "line": 620,
+   "column": 16,
+   "src": "output.seek(0)",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 9,
+   "file": "luigi/contrib/hadoop.py",
+   "line": 223,
+   "column": 18,
+   "src": "self.kill_job()",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/hadoop.py",
+    "line": 210,
+    "column": 9,
+    "qual": "HadoopRunContext.kill_job"
+   }
+  },
+  {
+   "drawIndex": 10,
+   "file": "luigi/contrib/s3.py",
+   "line": 232,
+   "column": 14,
+   "src": "self.put_multipart(local_path, destination_s3_path, **kwargs)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/s3.py",
+    "line": 247,
+    "column": 9,
+    "qual": "S3Client.put_multipart"
+   }
+  },
+  {
+   "drawIndex": 11,
+   "file": "luigi/scheduler.py",
+   "line": 788,
+   "column": 25,
+   "src": "self._state.set_status(task, status, self._config)",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/scheduler.py",
+    "line": 535,
+    "column": 9,
+    "qual": "SimpleTaskState.set_status"
+   }
+  },
+  {
+   "drawIndex": 12,
+   "file": "luigi/mypy.py",
+   "line": 483,
+   "column": 59,
+   "src": "return fullname is not None and self._task_plugin.check_parameter(fullname)",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/mypy.py",
+    "line": 77,
+    "column": 9,
+    "qual": "TaskPlugin.check_parameter"
+   }
+  },
+  {
+   "drawIndex": 13,
+   "file": "luigi/contrib/scalding.py",
+   "line": 192,
+   "column": 30,
+   "src": "scalding_core = self.get_scalding_core()",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/scalding.py",
+    "line": 100,
+    "column": 9,
+    "qual": "ScaldingJobRunner.get_scalding_core"
+   }
+  },
+  {
+   "drawIndex": 14,
+   "file": "luigi/contrib/spark.py",
+   "line": 103,
+   "column": 21,
+   "src": "return self._list_config(configuration.get_config().get(self.spark_version, \"jars\", None))",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/spark.py",
+    "line": 231,
+    "column": 9,
+    "qual": "SparkSubmitTask._list_config"
+   }
+  },
+  {
+   "drawIndex": 15,
+   "file": "luigi/contrib/salesforce.py",
+   "line": 577,
+   "column": 21,
+   "src": "return self._get_job_id_url(job_id)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/salesforce.py",
+    "line": 571,
+    "column": 9,
+    "qual": "SalesforceAPI._get_job_id_url"
+   }
+  },
+  {
+   "drawIndex": 16,
+   "file": "luigi/contrib/presto.py",
+   "line": 142,
+   "column": 32,
+   "src": "clauses = \" AND \".join(_clauses())",
+   "label": "true",
+   "category": "N",
+   "target": {
+    "file": "luigi/contrib/presto.py",
+    "line": 138,
+    "column": 13,
+    "qual": "PrestoTarget._count_query._clauses"
+   }
+  },
+  {
+   "drawIndex": 17,
+   "file": "luigi/task.py",
+   "line": 506,
+   "column": 32,
+   "src": "params[param_name]._warn_on_wrong_param_type(param_name, param_value)",
+   "label": "excluded",
+   "category": "X"
+  },
+  {
+   "drawIndex": 18,
+   "file": "luigi/interface.py",
+   "line": 162,
+   "column": 24,
+   "src": "luigi_run_result = _run(*args, **kwargs)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/interface.py",
+    "line": 166,
+    "column": 5,
+    "qual": "_run"
+   }
+  },
+  {
+   "drawIndex": 19,
+   "file": "luigi/contrib/ftp.py",
+   "line": 243,
+   "column": 18,
+   "src": "self._ftp_put(local_path, path, atomic)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/ftp.py",
+    "line": 262,
+    "column": 9,
+    "qual": "RemoteFileSystem._ftp_put"
+   }
+  },
+  {
+   "drawIndex": 20,
+   "file": "luigi/contrib/presto.py",
+   "line": 262,
+   "column": 16,
+   "src": "return PrestoTarget(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/presto.py",
+    "line": 118,
+    "column": 7,
+    "qual": "PrestoTarget"
+   }
+  },
+  {
+   "drawIndex": 21,
+   "file": "luigi/contrib/hdfs/format.py",
+   "line": 118,
+   "column": 9,
+   "src": "def hdfs_writer(self, path):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 22,
+   "file": "luigi/local_target.py",
+   "line": 174,
+   "column": 9,
+   "src": "def move_dir(self, new_path):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 23,
+   "file": "luigi/server.py",
+   "line": 255,
+   "column": 49,
+   "src": "task = self._scheduler.task_history.find_task_by_task_id(task_id, session)",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/db_task_history.py",
+    "line": 193,
+    "column": 9,
+    "qual": "DbTaskHistory.find_task_by_task_id"
+   }
+  },
+  {
+   "drawIndex": 24,
+   "file": "luigi/contrib/redis_store.py",
+   "line": 81,
+   "column": 9,
+   "src": "def touch(self):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 25,
+   "file": "luigi/contrib/ecs.py",
+   "line": 93,
+   "column": 20,
+   "src": "statuses = _get_task_statuses(task_ids, cluster)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/ecs.py",
+    "line": 71,
+    "column": 5,
+    "qual": "_get_task_statuses"
+   }
+  },
+  {
+   "drawIndex": 26,
+   "file": "luigi/metrics.py",
+   "line": 55,
+   "column": 9,
+   "src": "def handle_task_started(self, task):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 27,
+   "file": "luigi/contrib/azureblob.py",
+   "line": 240,
+   "column": 9,
+   "src": "def writable(self):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 28,
+   "file": "luigi/local_target.py",
+   "line": 165,
+   "column": 23,
+   "src": "fileobj = FileWrapper(io.BufferedReader(io.FileIO(self.path, mode)))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/format.py",
+    "line": 28,
+    "column": 7,
+    "qual": "FileWrapper"
+   }
+  },
+  {
+   "drawIndex": 29,
+   "file": "luigi/parameter.py",
+   "line": 1130,
+   "column": 15,
+   "src": "class Model(enum.Enum):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 30,
+   "file": "luigi/contrib/hadoop.py",
+   "line": 743,
+   "column": 40,
+   "src": "return luigi.task.flatten(self.requires_hadoop()) + luigi.task.flatten(self.requires_local())",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/hadoop.py",
+    "line": 732,
+    "column": 9,
+    "qual": "BaseHadoopJobTask.requires_hadoop"
+   }
+  },
+  {
+   "drawIndex": 31,
+   "file": "luigi/contrib/kubernetes.py",
+   "line": 206,
+   "column": 9,
+   "src": "def poll_interval(self):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 32,
+   "file": "luigi/contrib/hive.py",
+   "line": 424,
+   "column": 24,
+   "src": "hivevars = job.hivevars()",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/contrib/hive.py",
+    "line": 347,
+    "column": 9,
+    "qual": "HiveQueryTask.hivevars"
+   }
+  },
+  {
+   "drawIndex": 33,
+   "file": "luigi/task.py",
+   "line": 445,
+   "column": 48,
+   "src": "result[param_name] = param_obj.task_value(task_family, param_name)",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/parameter.py",
+    "line": 330,
+    "column": 9,
+    "qual": "Parameter.task_value"
+   }
+  },
+  {
+   "drawIndex": 34,
+   "file": "luigi/format.py",
+   "line": 232,
+   "column": 9,
+   "src": "def writable(self):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 35,
+   "file": "luigi/contrib/bigquery.py",
+   "line": 443,
+   "column": 43,
+   "src": "available_tables = {d: set(client.list_tables(d)) for d in available_datasets}",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/contrib/bigquery.py",
+    "line": 278,
+    "column": 9,
+    "qual": "BigQueryClient.list_tables"
+   }
+  },
+  {
+   "drawIndex": 36,
+   "file": "luigi/db_task_history.py",
+   "line": 227,
+   "column": 17,
+   "src": "return \"TaskEvent(task_id=%s, event_name=%s, ts=%s\" % (self.task_id, self.event_name, self.ts)",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 37,
+   "file": "luigi/worker.py",
+   "line": 210,
+   "column": 25,
+   "src": "if self.check_complete(self.task):",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/worker.py",
+    "line": 447,
+    "column": 5,
+    "qual": "check_complete"
+   }
+  },
+  {
+   "drawIndex": 38,
+   "file": "luigi/task.py",
+   "line": 273,
+   "column": 13,
+   "src": "def wrapped(callback):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 39,
+   "file": "luigi/contrib/redshift.py",
+   "line": 344,
+   "column": 14,
+   "src": "self.init_copy(connection)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/redshift.py",
+    "line": 422,
+    "column": 9,
+    "qual": "S3CopyToTable.init_copy"
+   }
+  },
+  {
+   "drawIndex": 40,
+   "file": "luigi/contrib/hdfs/format.py",
+   "line": 132,
+   "column": 9,
+   "src": "Plain = PlainFormat()",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/hdfs/format.py",
+    "line": 97,
+    "column": 7,
+    "qual": "PlainFormat"
+   }
+  },
+  {
+   "drawIndex": 41,
+   "file": "luigi/db_task_history.py",
+   "line": 155,
+   "column": 21,
+   "src": "return self.find_all_by_parameters(task_name, session)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/db_task_history.py",
+    "line": 134,
+    "column": 9,
+    "qual": "DbTaskHistory.find_all_by_parameters"
+   }
+  },
+  {
+   "drawIndex": 42,
+   "file": "luigi/contrib/s3.py",
+   "line": 608,
+   "column": 31,
+   "src": "output = self._flush_buffer()",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/s3.py",
+    "line": 571,
+    "column": 9,
+    "qual": "ReadableS3File._flush_buffer"
+   }
+  },
+  {
+   "drawIndex": 43,
+   "file": "luigi/contrib/sge.py",
+   "line": 312,
+   "column": 67,
+   "src": "logger.error(\"Job has FAILED:\\n\" + \"\\n\".join(self._fetch_task_failures()))",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/sge.py",
+    "line": 202,
+    "column": 9,
+    "qual": "SGEJobTask._fetch_task_failures"
+   }
+  },
+  {
+   "drawIndex": 44,
+   "file": "luigi/contrib/s3.py",
+   "line": 579,
+   "column": 9,
+   "src": "def writable(self):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 45,
+   "file": "luigi/contrib/presto.py",
+   "line": 192,
+   "column": 16,
+   "src": "return presto().host",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/presto.py",
+    "line": 22,
+    "column": 7,
+    "qual": "presto"
+   }
+  },
+  {
+   "drawIndex": 46,
+   "file": "luigi/task.py",
+   "line": 663,
+   "column": 65,
+   "src": "Must return an iterable which among others contains the _requires() of",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 47,
+   "file": "luigi/tools/range.py",
+   "line": 599,
+   "column": 13,
+   "src": "globs = _constrain_glob(glob, paths)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/tools/range.py",
+    "line": 486,
+    "column": 5,
+    "qual": "_constrain_glob"
+   }
+  },
+  {
+   "drawIndex": 48,
+   "file": "luigi/contrib/hadoop.py",
+   "line": 325,
+   "column": 19,
+   "src": "raise HadoopJobError(message + \"Additionally, an error occurred when fetching data from %s: %s\" % (tracking_url, e), out, err)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/hadoop.py",
+    "line": 227,
+    "column": 7,
+    "qual": "HadoopJobError"
+   }
+  },
+  {
+   "drawIndex": 49,
+   "file": "luigi/tools/range.py",
+   "line": 482,
+   "column": 9,
+   "src": "def _format_datetime(self, dt):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 50,
+   "file": "luigi/contrib/mysqldb.py",
+   "line": 126,
+   "column": 9,
+   "src": "def create_marker_table(self):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 51,
+   "file": "luigi/db_task_history.py",
+   "line": 99,
+   "column": 22,
+   "src": "htask = self._get_task(task, status=RUNNING, host=worker_host)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/db_task_history.py",
+    "line": 102,
+    "column": 9,
+    "qual": "DbTaskHistory._get_task"
+   }
+  },
+  {
+   "drawIndex": 52,
+   "file": "luigi/tools/luigi_grep.py",
+   "line": 45,
+   "column": 21,
+   "src": "json = self._fetch_json()",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/tools/luigi_grep.py",
+    "line": 18,
+    "column": 9,
+    "qual": "LuigiGrep._fetch_json"
+   }
+  },
+  {
+   "drawIndex": 53,
+   "file": "luigi/contrib/pig.py",
+   "line": 46,
+   "column": 34,
+   "src": "return os.path.join(self.pig_home(), \"bin/pig\")",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/pig.py",
+    "line": 42,
+    "column": 9,
+    "qual": "PigJobTask.pig_home"
+   }
+  },
+  {
+   "drawIndex": 54,
+   "file": "luigi/scheduler.py",
+   "line": 957,
+   "column": 14,
+   "src": "self._update_priority(task, priority, worker_id)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/scheduler.py",
+    "line": 759,
+    "column": 9,
+    "qual": "Scheduler._update_priority"
+   }
+  },
+  {
+   "drawIndex": 55,
+   "file": "luigi/format.py",
+   "line": 395,
+   "column": 37,
+   "src": "if not self.closed and self.writable():",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 56,
+   "file": "luigi/scheduler.py",
+   "line": 559,
+   "column": 18,
+   "src": "task.add_failure()",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/scheduler.py",
+    "line": 304,
+    "column": 9,
+    "qual": "Task.add_failure"
+   }
+  },
+  {
+   "drawIndex": 57,
+   "file": "luigi/contrib/hdfs/format.py",
+   "line": 90,
+   "column": 19,
+   "src": "raise HdfsAtomicWriteError(\"Atomic write to {} failed\".format(self.path))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/hdfs/format.py",
+    "line": 13,
+    "column": 7,
+    "qual": "HdfsAtomicWriteError"
+   }
+  },
+  {
+   "drawIndex": 58,
+   "file": "luigi/scheduler.py",
+   "line": 1608,
+   "column": 24,
+   "src": "if self._state.has_task(task_id):",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/scheduler.py",
+    "line": 518,
+    "column": 9,
+    "qual": "SimpleTaskState.has_task"
+   }
+  },
+  {
+   "drawIndex": 59,
+   "file": "luigi/contrib/lsf_runner.py",
+   "line": 58,
+   "column": 15,
+   "src": "extractor.safe_extract(package_file)",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/safe_extractor.py",
+    "line": 86,
+    "column": 9,
+    "qual": "SafeExtractor.safe_extract"
+   }
+  },
+  {
+   "drawIndex": 60,
+   "file": "luigi/contrib/gcs.py",
+   "line": 306,
+   "column": 14,
+   "src": "self.put_string(b\"\", self._add_path_delimiter(path), mimetype=\"text/plain\")",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/gcs.py",
+    "line": 289,
+    "column": 9,
+    "qual": "GCSClient.put_string"
+   }
+  },
+  {
+   "drawIndex": 61,
+   "file": "luigi/contrib/bigquery.py",
+   "line": 154,
+   "column": 35,
+   "src": "authenticate_kwargs = gcp.get_authenticate_kwargs(self.oauth_credentials, self.http_)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/gcp.py",
+    "line": 19,
+    "column": 5,
+    "qual": "get_authenticate_kwargs"
+   }
+  },
+  {
+   "drawIndex": 62,
+   "file": "luigi/execution_summary.py",
+   "line": 414,
+   "column": 16,
+   "src": "comments = _get_comments(group_tasks)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/execution_summary.py",
+    "line": 317,
+    "column": 5,
+    "qual": "_get_comments"
+   }
+  },
+  {
+   "drawIndex": 63,
+   "file": "luigi/contrib/salesforce.py",
+   "line": 87,
+   "column": 49,
+   "src": "row[fields.index(field_name)] = ensure_utf(v)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/salesforce.py",
+    "line": 51,
+    "column": 5,
+    "qual": "ensure_utf"
+   }
+  },
+  {
+   "drawIndex": 64,
+   "file": "luigi/contrib/hdfs/webhdfs_client.py",
+   "line": 54,
+   "column": 29,
+   "src": "self.port = port or webhdfs().port",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/hdfs/webhdfs_client.py",
+    "line": 38,
+    "column": 7,
+    "qual": "webhdfs"
+   }
+  },
+  {
+   "drawIndex": 65,
+   "file": "luigi/contrib/salesforce.py",
+   "line": 192,
+   "column": 26,
+   "src": "self.merge_batch_results(result_ids)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/salesforce.py",
+    "line": 207,
+    "column": 9,
+    "qual": "QuerySalesforce.merge_batch_results"
+   }
+  },
+  {
+   "drawIndex": 66,
+   "file": "luigi/contrib/hadoop.py",
+   "line": 1003,
+   "column": 18,
+   "src": "self.writer(outputs, stdout)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/hadoop.py",
+    "line": 818,
+    "column": 9,
+    "qual": "JobTask.writer"
+   }
+  },
+  {
+   "drawIndex": 67,
+   "file": "luigi/contrib/hdfs/config.py",
+   "line": 65,
+   "column": 12,
+   "src": "return hadoopcli().version.lower()",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/contrib/hdfs/config.py",
+    "line": 43,
+    "column": 7,
+    "qual": "hadoopcli"
+   }
+  },
+  {
+   "drawIndex": 68,
+   "file": "luigi/task_register.py",
+   "line": 124,
+   "column": 30,
+   "src": "task_namespace = cls.get_task_namespace()",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/task.py",
+    "line": 336,
+    "column": 9,
+    "qual": "Task.get_task_namespace"
+   }
+  },
+  {
+   "drawIndex": 69,
+   "file": "luigi/tools/range.py",
+   "line": 149,
+   "column": 9,
+   "src": "def moving_stop(self, now):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 70,
+   "file": "luigi/contrib/sqla.py",
+   "line": 244,
+   "column": 9,
+   "src": "def create_marker_table(self):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 71,
+   "file": "luigi/contrib/ssh.py",
+   "line": 265,
+   "column": 50,
+   "src": "self._scp(\"%s:%s\" % (self.remote_context._host_ref(), path), tmp_local_path)",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/contrib/ssh.py",
+    "line": 83,
+    "column": 9,
+    "qual": "RemoteContext._host_ref"
+   }
+  },
+  {
+   "drawIndex": 72,
+   "file": "luigi/contrib/scalding.py",
+   "line": 197,
+   "column": 25,
+   "src": "job_class = job.job_class() or self.get_job_class(job.source())",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "luigi/contrib/scalding.py",
+    "line": 262,
+    "column": 9,
+    "qual": "ScaldingJobTask.job_class"
+   }
+  },
+  {
+   "drawIndex": 73,
+   "file": "luigi/contrib/hadoop.py",
+   "line": 627,
+   "column": 18,
+   "src": "self.sample(i.open(\"r\"), self.samplelines, map_input)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/hadoop.py",
+    "line": 605,
+    "column": 9,
+    "qual": "LocalJobRunner.sample"
+   }
+  },
+  {
+   "drawIndex": 74,
+   "file": "luigi/worker.py",
+   "line": 1201,
+   "column": 28,
+   "src": "new_req = [load_task(module, name, params) for module, name, params in new_requirements]",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/task_register.py",
+    "line": 249,
+    "column": 5,
+    "qual": "load_task"
+   }
+  },
+  {
+   "drawIndex": 75,
+   "file": "luigi/contrib/beam_dataflow.py",
+   "line": 422,
+   "column": 32,
+   "src": "if not isinstance(self.file_pattern(), dict):",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/beam_dataflow.py",
+    "line": 278,
+    "column": 9,
+    "qual": "BeamDataflowJobTask.file_pattern"
+   }
+  },
+  {
+   "drawIndex": 76,
+   "file": "luigi/scheduler.py",
+   "line": 690,
+   "column": 23,
+   "src": "self._state = SimpleTaskState(self._config.state_path)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/scheduler.py",
+    "line": 429,
+    "column": 7,
+    "qual": "SimpleTaskState"
+   }
+  },
+  {
+   "drawIndex": 77,
+   "file": "luigi/contrib/prometheus_metric.py",
+   "line": 39,
+   "column": 9,
+   "src": "def handle_task_failed(self, task):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 78,
+   "file": "luigi/contrib/beam_dataflow.py",
+   "line": 316,
+   "column": 14,
+   "src": "self.on_successful_run()",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/beam_dataflow.py",
+    "line": 263,
+    "column": 9,
+    "qual": "BeamDataflowJobTask.on_successful_run"
+   }
+  },
+  {
+   "drawIndex": 79,
+   "file": "luigi/contrib/sqla.py",
+   "line": 389,
+   "column": 14,
+   "src": "self.create_table(engine)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/sqla.py",
+    "line": 323,
+    "column": 9,
+    "qual": "CopyToTable.create_table"
+   }
+  },
+  {
+   "drawIndex": 80,
+   "file": "luigi/worker.py",
+   "line": 444,
+   "column": 16,
+   "src": "return TracebackWrapper(traceback.format_exc())",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/worker.py",
+    "line": 414,
+    "column": 7,
+    "qual": "TracebackWrapper"
+   }
+  },
+  {
+   "drawIndex": 81,
+   "file": "luigi/worker.py",
+   "line": 786,
+   "column": 18,
+   "src": "self._email_error(",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/worker.py",
+    "line": 793,
+    "column": 9,
+    "qual": "Worker._email_error"
+   }
+  },
+  {
+   "drawIndex": 82,
+   "file": "luigi/contrib/dropbox.py",
+   "line": 121,
+   "column": 36,
+   "src": "raise luigi.target.FileAlreadyExists()",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "luigi/target.py",
+    "line": 64,
+    "column": 7,
+    "qual": "FileAlreadyExists"
+   }
+  },
+  {
+   "drawIndex": 83,
+   "file": "luigi/date_interval.py",
+   "line": 97,
+   "column": 31,
+   "src": "For instance, ``Month.from_date(datetime.date(2012, 6, 6))`` returns a ``Month(2012, 6)``.\"\"\"",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 84,
+   "file": "luigi/task.py",
+   "line": 615,
+   "column": 9,
+   "src": "def bulk_complete(cls, parameter_tuples):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 85,
+   "file": "luigi/contrib/ssh.py",
+   "line": 90,
+   "column": 39,
+   "src": "connection_cmd = [\"ssh\", self._host_ref(), \"-o\", \"ControlMaster=no\"]",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/contrib/ssh.py",
+    "line": 83,
+    "column": 9,
+    "qual": "RemoteContext._host_ref"
+   }
+  },
+  {
+   "drawIndex": 86,
+   "file": "luigi/scheduler.py",
+   "line": 1466,
+   "column": 89,
+   "src": "if task.status != PENDING or not upstream_status or upstream_status == self._upstream_status(task.id, upstream_status_table):",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/scheduler.py",
+    "line": 1291,
+    "column": 9,
+    "qual": "Scheduler._upstream_status"
+   }
+  },
+  {
+   "drawIndex": 87,
+   "file": "luigi/scheduler.py",
+   "line": 1113,
+   "column": 21,
+   "src": "if self._upstream_status(task.id, upstream_status_table) == UPSTREAM_DISABLED:",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "luigi/scheduler.py",
+    "line": 1291,
+    "column": 9,
+    "qual": "Scheduler._upstream_status"
+   }
+  }
+ ]
+}
