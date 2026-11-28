@@ -120,8 +120,10 @@ export interface BlindScore {
 	perCategory: Record<string, { found: number; total: number }>;
 	missingSymbols: string[];
 	seededTargets: number;
-	/** Drawn (non-excluded) sites sharing their file:line with another of the same name. */
+	/** Drawn (non-excluded) sites sharing their file:line with another call of the same name. */
 	sameLineSameNameSites: number;
+	/** Drawn (non-excluded) sites whose name cannot be read at their column; >0 refuses the run. */
+	unreadableSites: number;
 	filesRead: number;
 	sitesRead: number;
 	recallOk: boolean;
@@ -164,10 +166,8 @@ export function nameAt(line: string, column: number): string | null {
 	return line.slice(start, end);
 }
 
-/** Fallback for a stripped census line with no checkout line: the first call-form identifier. */
-function nameFromSrc(src: string): string | null {
-	const match = /([A-Za-z_][A-Za-z0-9_]*)\s*\(/.exec(src);
-	return match?.[1] ?? null;
+function escapeRegExp(text: string): string {
+	return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /**
@@ -194,11 +194,8 @@ export function scoreBlind(
 	const nameById = new Map(index.symbols.map((symbol) => [symbol.id, symbol.name]));
 	const nameOf = (label: BlindLabel): string | null => {
 		const line = opts.lineOf?.(label.file, label.line);
-		if (line !== undefined) {
-			const name = nameAt(line, label.column);
-			if (name !== null) return name;
-		}
-		return label.src === undefined ? null : nameFromSrc(label.src);
+		if (line === undefined) return null;
+		return nameAt(line, label.column);
 	};
 
 	// Resolve each true label's target to a symbol by declaration site.
@@ -256,12 +253,16 @@ export function scoreBlind(
 	// of the identifier at the site.
 	let tp = 0;
 	let fp = 0;
+	let unreadableSites = 0;
 	for (const label of labels.labels) {
 		if (label.label === "excluded") continue; // Q4: excluded sites are not scored.
+		const name = nameOf(label);
+		if (name === null) {
+			unreadableSites += 1;
+			continue;
+		}
 		const emitted = edges.get(edgeKey(label.file, label.line));
 		if (emitted === undefined) continue;
-		const name = nameOf(label);
-		if (name === null) continue;
 		const scored = [...emitted].filter((id) => nameById.get(id) === name);
 		if (label.label === "true") {
 			const own = resolved.get(label.drawIndex);
@@ -274,22 +275,16 @@ export function scoreBlind(
 		}
 	}
 
-	// Item 3: measure the reach of the file:line (not column) match.
-	const byLine = new Map<string, string[]>();
+	// Item 3 (a106/a107): a drawn site counts when its source line holds more than
+	// one call of its name -- the other call need not be drawn.
+	let sameLineSameNameSites = 0;
 	for (const label of labels.labels) {
 		if (label.label === "excluded") continue;
 		const name = nameOf(label);
 		if (name === null) continue;
-		const key = edgeKey(label.file, label.line);
-		const names = byLine.get(key) ?? [];
-		names.push(name);
-		byLine.set(key, names);
-	}
-	let sameLineSameNameSites = 0;
-	for (const names of byLine.values()) {
-		const frequency = new Map<string, number>();
-		for (const name of names) frequency.set(name, (frequency.get(name) ?? 0) + 1);
-		for (const name of names) if ((frequency.get(name) ?? 0) > 1) sameLineSameNameSites += 1;
+		const text = opts.lineOf?.(label.file, label.line) ?? label.src ?? "";
+		const calls = text.match(new RegExp(`(?<![A-Za-z0-9_])${escapeRegExp(name)}\\s*\\(`, "g"));
+		if (calls !== null && calls.length > 1) sameLineSameNameSites += 1;
 	}
 
 	const recall = recallDenominator === 0 ? null : recallFound / recallDenominator;
@@ -315,6 +310,7 @@ export function scoreBlind(
 		missingSymbols: missing,
 		seededTargets: seeded.size,
 		sameLineSameNameSites,
+		unreadableSites,
 		filesRead: index.files.length,
 		sitesRead: index.sites.length,
 		recallOk: recall !== null && recall >= RECALL_FLOOR,
@@ -502,6 +498,12 @@ function main(): number {
 		return lines[line - 1];
 	};
 	const score = scoreBlind(index, labels, { lineOf });
+	if (score.unreadableSites > 0) {
+		process.stderr.write(
+			`score-blind: ${score.unreadableSites} drawn site(s) have no readable name at their column; refusing to score\n`,
+		);
+		return 6;
+	}
 	if (score.missingSymbols.length > 0) {
 		process.stderr.write(`score-blind: MISSING SYMBOL(S) at declaration site: ${score.missingSymbols.join("; ")}\n`);
 		return 6;
@@ -529,7 +531,7 @@ function main(): number {
 			`  index: ${index.files.length} files, ${index.symbols.length} symbols, ${index.sites.length} sites; seeded targets ${score.seededTargets}`,
 			`  recall ${score.recallFound}/${score.recallDenominator} = ${fmt(score.recall)} (95% Wilson ${fmt(score.wilsonLower)}-${fmt(score.wilsonUpper)})`,
 			`  precision ${score.precisionFound}/${score.precisionDenominator} = ${fmt(score.precision)}`,
-			`  same-line same-name drawn sites (file:line limit): ${score.sameLineSameNameSites}`,
+			`  same-line same-name drawn sites (file:line limit): ${score.sameLineSameNameSites}; unreadable site names: ${score.unreadableSites}`,
 			`  categories ${Object.entries(score.perCategory)
 				.map(([k, b]) => `${k} ${b.found}/${b.total}`)
 				.join(", ")}`,

@@ -328,6 +328,33 @@ const symbols = [A, B, A2, C];
 	check("C: GREEN", score.recallOk && score.precisionOk);
 }
 
+// --- (a107) refusal: a drawn site with no readable name at its column ------
+{
+	const index = indexOf(symbols, [site(A.id, 2)]);
+	const labels = labelsOf("unreadable", [trueLabel(1, 2, A)]);
+	const label = labels.labels[0];
+	if (label !== undefined) label.column = 1; // column 1 is whitespace in "    A()"
+	const score = scoreBlind(index, labels, { lineOf: lines({ 2: "    A()" }) });
+	check(
+		"refusal: the unreadable site is counted, not skipped",
+		score.unreadableSites === 1,
+		String(score.unreadableSites),
+	);
+	check("refusal: the count > 0 is what the CLI refuses on (exit 6)", score.unreadableSites > 0);
+}
+
+// --- (a107) item 3: a second call of the name on the line, not drawn ------
+{
+	const index = indexOf(symbols, [site(A.id, 2)]);
+	const labels = labelsOf("same-line-two-calls", [trueLabel(1, 2, A)]);
+	const score = scoreBlind(index, labels, { lineOf: lines({ 2: "    A(); A()" }) });
+	check(
+		"item3: a drawn site on a line with two calls of its name counts",
+		score.sameLineSameNameSites === 1,
+		String(score.sameLineSameNameSites),
+	);
+}
+
 // --- Wilson pinned to ADR 0008 --------------------------------------------
 {
 	const [lo54] = wilson(54, 60);
