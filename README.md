@@ -633,6 +633,42 @@ call bins, so a miss shows as a number. No later claim that Python passes the
 gate stands without a fresh blind sample (GCLI-86); these two samples are spent
 and are not used to tune the indexer.
 
+### Measured Python claim: the GCLI-174 blind sample
+
+Glyph's Python claim is this measured result, and nothing beyond it (DEC-303
+(a113)). It is a measurement, not a target met: it does not say the (a22) bar
+passed, and it is not a promise that a repository outside the sample scores the
+same.
+
+- **Sample.** Three repositories drawn blind (`attrs`, `luigi` and `pydantic`),
+  each labelled to 62 true call sites by one seeded order (draw seed
+  `gcli143-blind-draw-1`).
+- **Method.** The analyzer was frozen at dev `6602d626` (`dist/glyph.js` sha256
+  `606a0411e51e4f12ab43dba9c91121add6ed669e0c24ade674e623673dc8a036`). The
+  labels and both reviewer check records were committed before any analyzer run
+  on a sample checkout (`17ab3786`); the blind scorer
+  (`test/python-blind-measurement/score-blind.ts`) and the three results are at
+  `f9774b29`. Recall is the share of the 62 labelled sites the index resolves to
+  the labelled target; precision is the share of emitted edges that are labelled
+  true. Both are site-level, with a Wilson interval beside recall.
+
+| repository | recall | Wilson lower | precision |
+|---|---|---|---|
+| attrs | 54/62 = 0.871 | 0.7655 | 54/54 = 1.00 |
+| luigi | 50/62 = 0.806 | 0.6915 | 50/50 = 1.00 |
+| pydantic | indeterminate | n/a | n/a |
+
+- **pydantic was indeterminate at the time of the run**: glyph exited 7 because
+  its vendored `pydantic-core/python/pydantic_core` was not found as a source
+  root. The nested source root is fixed since (GCLI-175, `<sub>/python` under a
+  project marker), proved on fixtures only; pydantic was not re-scored and the
+  sample is spent.
+- **Receiver classes not resolved.** A call through `self.attr` with no
+  annotation stays unresolved, and so does any receiver whose type needs
+  inference beyond the ruled rules. Such calls are counted in `unresolvedSites`
+  and the call bins, so a miss shows as a number, and a Python `callers` or
+  `impact` answer can omit real callers.
+
 ## Development
 
 ```sh
