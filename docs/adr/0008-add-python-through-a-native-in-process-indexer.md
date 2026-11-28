@@ -253,6 +253,24 @@ The native indexer was run once through the committed runner (`test/gate-runner/
 
 Both miss recall >= 0.9 and Wilson lower >= 0.8; precision passes. **The Python indexer does not meet the (a2)/(a5) gate. Whether 0.1.0 ships with Python below that gate is the operator's release-scope decision (dec-13m90z3), and the operator ruled on it: ship 0.1.0 with Python support, the measured numbers published as stated limits (DEC-303 (a20)). The gate itself is still not met.** This is a failed gate, not a limitation that excuses it, and no analyzer change was tuned against this run or this held-out sample; any later measurement of a changed analyzer needs a fresh blind sample. The pyright-comparable baseline on click (68/70 = 0.9714) is reported by the scorer for comparison only. Disclosures: an earlier attempt at 8db8ee5 failed closed with no score (glyph exited 7 on click's `examples/complex` standalone project; DEC-303 (a18) added the marker-based nested roots above and `--fetch` clones and runs); an informational click run at 3699733, before the (a11) ruling, scored recall 67/80 = 0.8375 and requests 57/65 = 0.8769, FAIL on both, and was not the gate run; a grep for the words "arm A" over `test/` matched two lines of scoring-convention text in `gate_score.py` and its README (about (a5) Q6, not ground truth) and nothing was opened or used.
 
+## The measured Python claim (GCLI-174, DEC-303 (a113))
+
+The operator ruled (DEC-303 (a113), answer "1. b."): glyph's Python claim is the measured result of the GCLI-174 blind sample, the 0.9 push stops, and nothing more is built for the gate, for self-attribute receivers or for a fresh sample. A defect found in use is an ordinary task. This is a measurement, not a target met; this record does not say the (a22) bar passed.
+
+**Sample.** Three repositories drawn blind (`attrs` at `af29c2a4`, `pydantic` at `6449f80d`, `luigi` at `d552607b`), labelled to 62 true call sites each in one seeded order (draw seed `gcli143-blind-draw-1`; stopping at the 62nd true site, no larger target).
+
+**Method.** The analyzer was frozen at dev `6602d626` (`dist/glyph.js` sha256 `606a0411e51e4f12ab43dba9c91121add6ed669e0c24ade674e623673dc8a036`). The labels and both reviewer check records were committed before any analyzer run on a sample checkout (`17ab3786`). The blind scorer (`test/python-blind-measurement/score-blind.ts`) and the three results are at `f9774b29`. Site-level recall and precision; Wilson interval beside recall.
+
+| repository | recall | Wilson lower | precision |
+|---|---|---|---|
+| attrs | 54/62 = 0.871 | 0.7655 | 54/54 = 1.00 |
+| luigi | 50/62 = 0.806 | 0.6915 | 50/50 = 1.00 |
+| pydantic | indeterminate (exit 7) | n/a | n/a |
+
+**pydantic.** Indeterminate at the time of the run: its vendored `pydantic-core/python/pydantic_core` was not found as a source root, so every `pydantic_core` import failed closed. The nested source root is fixed since by GCLI-175 (a nested project root also resolves its own `python` directory), proved on fixtures only. pydantic was not re-scored; the sample is spent.
+
+**Not resolved.** A call through `self.attr` with no annotation, and any receiver whose type needs inference beyond the ruled rules, stay unresolved and are counted in `unresolvedSites` and the call bins.
+
 ## Consequences
 
 - Python adds a tree-sitter grammar and runtime as a dependency and an analyzer glyph owns and must keep correct; there is no
