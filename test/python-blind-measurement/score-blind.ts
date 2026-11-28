@@ -17,12 +17,19 @@
  *               target / the true labels.
  *   Wilson    = the site-level 95% Wilson score lower bound on that fraction,
  *               z = 1.96 (score.py / gate_score.py, copied verbatim).
- *   precision = tp / (tp + fp) over the emitted edges to the SEEDED targets --
- *               the targets the true labels name -- not over true sites. At a
- *               labelled site, an emitted edge to a seeded target is tp when the
- *               site is true for that exact target and fp otherwise (a false
- *               site, or a wrong-target resolution). Edges at excluded sites are
- *               ignored (Addendum 4 Q4).
+ *   precision = tp / (tp + fp) over the SCORED edges at the drawn, non-excluded
+ *               sites (DEC-303 (a106) item 2). A site's name is the identifier
+ *               at its column in its source line; its scored edges are the
+ *               emitted in-repository edges at its file and line whose callee
+ *               symbol has that name. At a true site an edge to the labelled
+ *               target (matched by declaration site) is tp and any other scored
+ *               edge is fp; at a false site every scored edge is fp. An edge to a
+ *               differently named callee on the same line is not scored, and an
+ *               excluded site is ignored (Addendum 4 Q4).
+ *
+ * Matching edges by file:line, not column, is a stated limit (a106 item 3); the
+ * score reports how many drawn sites share their line with another drawn site of
+ * the same name, so the limit's reach is measured, not assumed.
  *
  * Target matching is score-dev.ts's declaration-site rule (DEC-303 (a93) item 4):
  * exact file:line:column, never qualname. A true label whose target has no symbol
@@ -79,6 +86,8 @@ export interface BlindLabel {
 	column: number;
 	label: "true" | "false" | "excluded";
 	category?: string;
+	/** The census line, stripped; a fallback for the site name when no checkout line is available. */
+	src?: string;
 	target?: BlindTarget;
 }
 
@@ -111,6 +120,8 @@ export interface BlindScore {
 	perCategory: Record<string, { found: number; total: number }>;
 	missingSymbols: string[];
 	seededTargets: number;
+	/** Drawn (non-excluded) sites sharing their file:line with another of the same name. */
+	sameLineSameNameSites: number;
 	filesRead: number;
 	sitesRead: number;
 	recallOk: boolean;
@@ -133,11 +144,43 @@ function edgeKey(file: string, line: number): string {
 	return `${file}:${line}`;
 }
 
+function isIdentStart(ch: string | undefined): boolean {
+	return ch !== undefined && /[A-Za-z_]/.test(ch);
+}
+
+function isIdentPart(ch: string | undefined): boolean {
+	return ch !== undefined && /[A-Za-z0-9_]/.test(ch);
+}
+
+/**
+ * The identifier starting at a 1-based column in a source line, or null. The
+ * census records the call name's first character at that column (a106 item 2).
+ */
+export function nameAt(line: string, column: number): string | null {
+	const start = column - 1;
+	if (!isIdentStart(line[start])) return null;
+	let end = start;
+	while (isIdentPart(line[end])) end += 1;
+	return line.slice(start, end);
+}
+
+/** Fallback for a stripped census line with no checkout line: the first call-form identifier. */
+function nameFromSrc(src: string): string | null {
+	const match = /([A-Za-z_][A-Za-z0-9_]*)\s*\(/.exec(src);
+	return match?.[1] ?? null;
+}
+
 /**
  * Score one GlyphIndex against one repository's blind labels. Pure: no I/O, no
- * glyph. This is the function the fixture control exercises directly.
+ * glyph. `opts.lineOf` supplies the checkout's source line for a site so the
+ * site's name can be read at its column; without it the stripped census `src`
+ * is used as a fallback. This is the function the fixture control exercises.
  */
-export function scoreBlind(index: GlyphIndex, labels: BlindLabels): BlindScore {
+export function scoreBlind(
+	index: GlyphIndex,
+	labels: BlindLabels,
+	opts: { lineOf?: (file: string, line: number) => string | undefined } = {},
+): BlindScore {
 	const declaration = buildDeclarationIndex(index.symbols as readonly DeclaredSymbol[]);
 	const edges = new Map<string, Set<string>>();
 	for (const site of index.sites) {
@@ -147,6 +190,16 @@ export function scoreBlind(index: GlyphIndex, labels: BlindLabels): BlindScore {
 		set.add(site.calleeId);
 		edges.set(key, set);
 	}
+
+	const nameById = new Map(index.symbols.map((symbol) => [symbol.id, symbol.name]));
+	const nameOf = (label: BlindLabel): string | null => {
+		const line = opts.lineOf?.(label.file, label.line);
+		if (line !== undefined) {
+			const name = nameAt(line, label.column);
+			if (name !== null) return name;
+		}
+		return label.src === undefined ? null : nameFromSrc(label.src);
+	};
 
 	// Resolve each true label's target to a symbol by declaration site.
 	const resolved = new Map<number, string>(); // drawIndex -> symbol id
@@ -198,23 +251,45 @@ export function scoreBlind(index: GlyphIndex, labels: BlindLabels): BlindScore {
 	}
 	const recallDenominator = trueSites;
 
-	// Precision over emitted edges to the seeded targets at the labelled sites.
+	// Precision over the SCORED edges at the drawn, non-excluded sites
+	// (DEC-303 (a106) item 2): scored edges are those whose callee has the name
+	// of the identifier at the site.
 	let tp = 0;
 	let fp = 0;
 	for (const label of labels.labels) {
 		if (label.label === "excluded") continue; // Q4: excluded sites are not scored.
 		const emitted = edges.get(edgeKey(label.file, label.line));
 		if (emitted === undefined) continue;
-		const seededEmitted = [...emitted].filter((id) => seeded.has(id));
+		const name = nameOf(label);
+		if (name === null) continue;
+		const scored = [...emitted].filter((id) => nameById.get(id) === name);
 		if (label.label === "true") {
 			const own = resolved.get(label.drawIndex);
-			for (const id of seededEmitted) {
+			for (const id of scored) {
 				if (id === own) tp += 1;
 				else fp += 1;
 			}
 		} else {
-			fp += seededEmitted.length;
+			fp += scored.length;
 		}
+	}
+
+	// Item 3: measure the reach of the file:line (not column) match.
+	const byLine = new Map<string, string[]>();
+	for (const label of labels.labels) {
+		if (label.label === "excluded") continue;
+		const name = nameOf(label);
+		if (name === null) continue;
+		const key = edgeKey(label.file, label.line);
+		const names = byLine.get(key) ?? [];
+		names.push(name);
+		byLine.set(key, names);
+	}
+	let sameLineSameNameSites = 0;
+	for (const names of byLine.values()) {
+		const frequency = new Map<string, number>();
+		for (const name of names) frequency.set(name, (frequency.get(name) ?? 0) + 1);
+		for (const name of names) if ((frequency.get(name) ?? 0) > 1) sameLineSameNameSites += 1;
 	}
 
 	const recall = recallDenominator === 0 ? null : recallFound / recallDenominator;
@@ -239,6 +314,7 @@ export function scoreBlind(index: GlyphIndex, labels: BlindLabels): BlindScore {
 		perCategory,
 		missingSymbols: missing,
 		seededTargets: seeded.size,
+		sameLineSameNameSites,
 		filesRead: index.files.length,
 		sitesRead: index.sites.length,
 		recallOk: recall !== null && recall >= RECALL_FLOOR,
@@ -412,7 +488,20 @@ function main(): number {
 		return 7;
 	}
 
-	const score = scoreBlind(index, labels);
+	const lineCache = new Map<string, string[]>();
+	const lineOf = (file: string, line: number): string | undefined => {
+		let lines = lineCache.get(file);
+		if (lines === undefined) {
+			try {
+				lines = readFileSync(join(checkout, file), "utf8").split("\n");
+			} catch {
+				lines = [];
+			}
+			lineCache.set(file, lines);
+		}
+		return lines[line - 1];
+	};
+	const score = scoreBlind(index, labels, { lineOf });
 	if (score.missingSymbols.length > 0) {
 		process.stderr.write(`score-blind: MISSING SYMBOL(S) at declaration site: ${score.missingSymbols.join("; ")}\n`);
 		return 6;
@@ -440,6 +529,7 @@ function main(): number {
 			`  index: ${index.files.length} files, ${index.symbols.length} symbols, ${index.sites.length} sites; seeded targets ${score.seededTargets}`,
 			`  recall ${score.recallFound}/${score.recallDenominator} = ${fmt(score.recall)} (95% Wilson ${fmt(score.wilsonLower)}-${fmt(score.wilsonUpper)})`,
 			`  precision ${score.precisionFound}/${score.precisionDenominator} = ${fmt(score.precision)}`,
+			`  same-line same-name drawn sites (file:line limit): ${score.sameLineSameNameSites}`,
 			`  categories ${Object.entries(score.perCategory)
 				.map(([k, b]) => `${k} ${b.found}/${b.total}`)
 				.join(", ")}`,
