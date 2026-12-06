@@ -259,7 +259,7 @@ The operator ruled (DEC-303 (a113), answer "1. b."): glyph's Python claim is the
 
 **Sample.** Three repositories drawn blind (`attrs` at `af29c2a4`, `pydantic` at `6449f80d`, `luigi` at `d552607b`), labelled to 62 true call sites each in one seeded order (draw seed `gcli143-blind-draw-1`; stopping at the 62nd true site, no larger target).
 
-**Method.** The analyzer was frozen at dev `6602d626` (`dist/glyph.js` sha256 `606a0411e51e4f12ab43dba9c91121add6ed669e0c24ade674e623673dc8a036`). The labels and both reviewer check records were committed before any analyzer run on a sample checkout (`17ab3786`). The blind scorer (`test/python-blind-measurement/score-blind.ts`) and the three results are at tag `measure/python-blind-2026-11-28`, commit `f9774b29`. Site-level recall and precision; Wilson interval beside recall.
+**Method.** The analyzer was frozen at dev `6602d626` (`dist/glyph.js` sha256 `606a0411e51e4f12ab43dba9c91121add6ed669e0c24ade674e623673dc8a036`). The labels and both reviewer check records were committed before any analyzer run on a sample checkout (`17ab3786`). The blind scorer (`test/python-blind-measurement/score-blind.ts`) and the three results are at tag `measure/python-blind-2026-11-28`, commit `f9774b29`. Site-level recall and precision; Wilson interval beside recall. attrs was scored from the saved index of an earlier diagnostic run, passed with `--index` (index sha256 `89a73220a27fb5800d80957a0199c563f0c8f3d64291d0ad76a1ec3982fd1684`); its result record does not name the analyzer build that produced that index, while the luigi and pydantic records carry the frozen dist's sha256 above.
 
 | repository | recall | Wilson lower | precision |
 |---|---|---|---|
