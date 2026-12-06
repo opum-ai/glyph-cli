@@ -1,0 +1,21 @@
+{
+ "repository": "pydantic",
+ "verdict": "INDETERMINATE",
+ "exitCode": 7,
+ "score": null,
+ "errorLine": "score-blind: glyph exited 7: {\"error_type\":\"indeterminate\",\"message\":\"python: 283 first-party package roots did not resolve to a source root; first: 'PydanticUndefined' at pydantic-core/python/pydantic_core/core_schema.py:24 names 'pydantic_core'\",\"principal\":null}",
+ "error": {
+  "error_type": "indeterminate",
+  "message": "python: 283 first-party package roots did not resolve to a source root; first: 'PydanticUndefined' at pydantic-core/python/pydantic_core/core_schema.py:24 names 'pydantic_core'",
+  "principal": null
+ },
+ "attempted": {
+  "checkout": "/Volumes/external/archive/glyph-cli/gcli-143-selection/pydantic",
+  "pin": "6449f80db0214a95178b6b80a3613451b924a4f1",
+  "trigger": "resolve_default_value",
+  "triggerFile": "pydantic/_internal/_fields.py",
+  "dist": "/Volumes/external/repos/glyph-cli/dist/glyph.js",
+  "distSha256": "606a0411e51e4f12ab43dba9c91121add6ed669e0c24ade674e623673dc8a036"
+ },
+ "note": "No resolution was emitted; not the scored run (DEC-303 (a105) item 5). Recorded INDETERMINATE under DEC-303 (a109) item 2; not re-run."
+}
