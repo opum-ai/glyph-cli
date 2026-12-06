@@ -1,0 +1,73 @@
+{
+ "repository": "attrs",
+ "provenance": {
+  "indexSource": "diagnostic invocation (not the scorer fresh path)",
+  "command": "GLYPH_CACHE_DIR=/tmp/glyph-diag-MfPK5y node /Volumes/external/repos/glyph-cli/dist/glyph.js --json --language python callers _split_what --file src/attr/filters.py",
+  "workingDirectory": "/Volumes/external/archive/glyph-cli/gcli-143-selection/attrs",
+  "cacheDirectory": "/tmp/glyph-diag-MfPK5y",
+  "startTime": "last clock reading before the run 2026-11-28T03:22:59Z; index file mtime 2026-11-28T03:23:27Z (the exact start was not separately stamped)",
+  "indexPath": "/private/tmp/claude-501/-Volumes-external-repos-glyph-cli/f8a1a2dd-3d4a-441c-a331-7816675339f5/scratchpad/results/attrs-index.json",
+  "indexSha256": "89a73220a27fb5800d80957a0199c563f0c8f3d64291d0ad76a1ec3982fd1684"
+ },
+ "scorerRecord": {
+  "repository": "attrs",
+  "checkout": "/Volumes/external/archive/glyph-cli/gcli-143-selection/attrs",
+  "pin": "af29c2a4a6f6a874a7b9c5873f5222d131a1f8d2",
+  "indexMode": "file",
+  "indexPath": "/private/tmp/claude-501/-Volumes-external-repos-glyph-cli/f8a1a2dd-3d4a-441c-a331-7816675339f5/scratchpad/results/attrs-index.json",
+  "indexSha256": "89a73220a27fb5800d80957a0199c563f0c8f3d64291d0ad76a1ec3982fd1684",
+  "dist": null,
+  "distSha256": null,
+  "glyphCommit": "6602d626dbdf208d42da4016cefdd3ec20803daf",
+  "indexFiles": 58,
+  "indexSymbols": 1831,
+  "indexSites": 1859,
+  "score": {
+   "repository": "attrs",
+   "drawn": 69,
+   "trueSites": 62,
+   "falseSites": 7,
+   "excludedSites": 0,
+   "recallFound": 54,
+   "recallDenominator": 62,
+   "recall": 0.8709677419354839,
+   "wilsonLower": 0.7655044310309549,
+   "wilsonUpper": 0.9331420174150125,
+   "precisionFound": 54,
+   "precisionDenominator": 54,
+   "precision": 1,
+   "perCategory": {
+    "K": {
+     "found": 4,
+     "total": 9
+    },
+    "D": {
+     "found": 43,
+     "total": 43
+    },
+    "C": {
+     "found": 2,
+     "total": 2
+    },
+    "S": {
+     "found": 3,
+     "total": 3
+    },
+    "N": {
+     "found": 2,
+     "total": 5
+    }
+   },
+   "missingSymbols": [],
+   "seededTargets": 48,
+   "sameLineSameNameSites": 1,
+   "unreadableSites": 0,
+   "filesRead": 58,
+   "sitesRead": 1859,
+   "recallOk": false,
+   "wilsonOk": false,
+   "precisionOk": true,
+   "pass": false
+  }
+ }
+}

@@ -646,9 +646,9 @@ same.
 - **Method.** The analyzer was frozen at dev `6602d626` (`dist/glyph.js` sha256
   `606a0411e51e4f12ab43dba9c91121add6ed669e0c24ade674e623673dc8a036`). The
   labels and both reviewer check records were committed before any analyzer run
-  on a sample checkout (`17ab3786`); the blind scorer
+  on a sample checkout (commit `17ab3786`); the blind scorer
   (`test/python-blind-measurement/score-blind.ts`) and the three results are at
-  `f9774b29`. Recall is the share of the 62 labelled sites the index resolves to
+  tag `measure/python-blind-2026-11-28` (commit `f9774b29`). Recall is the share of the 62 labelled sites the index resolves to
   the labelled target; precision is the share of emitted edges that are labelled
   true. Both are site-level, with a Wilson interval beside recall.
 

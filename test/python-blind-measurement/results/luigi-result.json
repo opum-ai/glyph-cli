@@ -1,0 +1,57 @@
+{
+ "repository": "luigi",
+ "checkout": "/Volumes/external/archive/glyph-cli/gcli-143-selection/luigi",
+ "pin": "d552607b037e4cb6cd303562fd222fd389fd524a",
+ "indexMode": "fresh",
+ "indexPath": "/var/folders/lf/1qgs5_xd7js_y63j1_5jhwk00000gn/T/glyph-blind-OWpTb2/7c53938c983b/ab71ea3e49b009c62332cf19.json",
+ "indexSha256": "927a0f06fb3bde8087fda1bfc8f42b025824da34442296fcdbe05cb7bd0d351a",
+ "dist": "/Volumes/external/repos/glyph-cli/dist/glyph.js",
+ "distSha256": "606a0411e51e4f12ab43dba9c91121add6ed669e0c24ade674e623673dc8a036",
+ "glyphCommit": "6602d626dbdf208d42da4016cefdd3ec20803daf",
+ "indexFiles": 259,
+ "indexSymbols": 6573,
+ "indexSites": 7638,
+ "score": {
+  "repository": "luigi",
+  "drawn": 87,
+  "trueSites": 62,
+  "falseSites": 24,
+  "excludedSites": 1,
+  "recallFound": 50,
+  "recallDenominator": 62,
+  "recall": 0.8064516129032258,
+  "wilsonLower": 0.6914796824829172,
+  "wilsonUpper": 0.8856630357985339,
+  "precisionFound": 50,
+  "precisionDenominator": 50,
+  "precision": 1,
+  "perCategory": {
+   "S": {
+    "found": 28,
+    "total": 30
+   },
+   "D": {
+    "found": 20,
+    "total": 20
+   },
+   "K": {
+    "found": 1,
+    "total": 11
+   },
+   "N": {
+    "found": 1,
+    "total": 1
+   }
+  },
+  "missingSymbols": [],
+  "seededTargets": 60,
+  "sameLineSameNameSites": 0,
+  "unreadableSites": 0,
+  "filesRead": 259,
+  "sitesRead": 7638,
+  "recallOk": false,
+  "wilsonOk": false,
+  "precisionOk": true,
+  "pass": false
+ }
+}

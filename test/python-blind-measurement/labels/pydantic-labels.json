@@ -1,0 +1,1288 @@
+{
+ "repository": "pydantic",
+ "package": "pydantic",
+ "seed": "gcli143-blind-draw-1",
+ "orderKey": "sha256(seed + file + ':' + line + ':' + column)",
+ "drawUnit": "call site",
+ "stoppingRule": "62 true sites",
+ "siteCount": 1630,
+ "stopDrawIndex": 100,
+ "drawnSites": 100,
+ "trueSites": 62,
+ "falseSites": 38,
+ "excludedSites": 0,
+ "labels": [
+  {
+   "drawIndex": 1,
+   "file": "pydantic/_internal/_mock_val_ser.py",
+   "line": 214,
+   "column": 44,
+   "src": "f' then call `pydantic.dataclasses.rebuild_dataclass({cls.__name__})`.'",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 2,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 1843,
+   "column": 80,
+   "src": "attrgetter('pattern'), when_used='json', return_schema=core_schema.str_schema()",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 3,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 972,
+   "column": 31,
+   "src": "schema = self._apply_model_serializers(model_schema, decorators.model_serializers.values())",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 2524,
+    "column": 9,
+    "qual": "GenerateSchema._apply_model_serializers"
+   }
+  },
+  {
+   "drawIndex": 4,
+   "file": "pydantic/experimental/pipeline.py",
+   "line": 378,
+   "column": 21,
+   "src": "return self._apply_pipeline(handler, source_type)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/experimental/pipeline.py",
+    "line": 380,
+    "column": 9,
+    "qual": "_Pipeline._apply_pipeline"
+   }
+  },
+  {
+   "drawIndex": 5,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 422,
+   "column": 45,
+   "src": "IPv4Network: lambda self, obj: self._ip_schema(obj),",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 593,
+    "column": 9,
+    "qual": "GenerateSchema._ip_schema"
+   }
+  },
+  {
+   "drawIndex": 6,
+   "file": "pydantic/_internal/_generics.py",
+   "line": 208,
+   "column": 24,
+   "src": "yield from iter_contained_typevars(arg)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_generics.py",
+    "line": 192,
+    "column": 5,
+    "qual": "iter_contained_typevars"
+   }
+  },
+  {
+   "drawIndex": 7,
+   "file": "pydantic/experimental/pipeline.py",
+   "line": 313,
+   "column": 21,
+   "src": "return self.transform(partial(datetime.datetime.replace, tzinfo=tz))",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/experimental/pipeline.py",
+    "line": 130,
+    "column": 9,
+    "qual": "_Pipeline.transform"
+   }
+  },
+  {
+   "drawIndex": 8,
+   "file": "pydantic/main.py",
+   "line": 231,
+   "column": 68,
+   "src": "__pydantic_fields_set__: MutableSet[str] = _model_construction.NoInitField(init=False)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_model_construction.py",
+    "line": 72,
+    "column": 5,
+    "qual": "NoInitField"
+   }
+  },
+  {
+   "drawIndex": 9,
+   "file": "pydantic/_internal/_decorators.py",
+   "line": 707,
+   "column": 9,
+   "src": "unwrap_wrapped_function(function, unwrap_class_static_method=False), classmethod",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_decorators.py",
+    "line": 721,
+    "column": 5,
+    "qual": "unwrap_wrapped_function"
+   }
+  },
+  {
+   "drawIndex": 10,
+   "file": "pydantic/types.py",
+   "line": 961,
+   "column": 27,
+   "src": "my_cos_default2 = ImportThingsDefaultString()",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 11,
+   "file": "pydantic/_internal/_decorators.py",
+   "line": 714,
+   "column": 29,
+   "src": "sig = signature_no_eval(unwrap_wrapped_function(function))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_decorators.py",
+    "line": 721,
+    "column": 5,
+    "qual": "unwrap_wrapped_function"
+   }
+  },
+  {
+   "drawIndex": 12,
+   "file": "pydantic/main.py",
+   "line": 693,
+   "column": 35,
+   "src": "_typing_extra.parent_frame_namespace(parent_depth=_parent_namespace_depth, force=True) or {}",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_typing_extra.py",
+    "line": 134,
+    "column": 5,
+    "qual": "parent_frame_namespace"
+   }
+  },
+  {
+   "drawIndex": 13,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 393,
+   "column": 47,
+   "src": "Url: _copy_schema_handler(core_schema.url_schema()),",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 14,
+   "file": "pydantic/_internal/_fields.py",
+   "line": 722,
+   "column": 17,
+   "src": "update_field_from_config(config_wrapper, ann_name, field_info)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_fields.py",
+    "line": 221,
+    "column": 5,
+    "qual": "update_field_from_config"
+   }
+  },
+  {
+   "drawIndex": 15,
+   "file": "pydantic/networks.py",
+   "line": 1157,
+   "column": 25,
+   "src": "core_schema.json_or_python_schema(",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 16,
+   "file": "pydantic/fields.py",
+   "line": 1831,
+   "column": 18,
+   "src": "print(square.model_dump_json(by_alias=True))",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 17,
+   "file": "pydantic/types.py",
+   "line": 2123,
+   "column": 36,
+   "src": "return core_schema.date_schema(now_op='past')",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 18,
+   "file": "pydantic/json_schema.py",
+   "line": 1183,
+   "column": 21,
+   "src": "return self._common_dict_schema(schema)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 1196,
+    "column": 9,
+    "qual": "GenerateJsonSchema._common_dict_schema"
+   }
+  },
+  {
+   "drawIndex": 19,
+   "file": "pydantic/root_model.py",
+   "line": 87,
+   "column": 24,
+   "src": "return super().model_construct(root=root, _fields_set=_fields_set)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/main.py",
+    "line": 299,
+    "column": 9,
+    "qual": "BaseModel.model_construct"
+   }
+  },
+  {
+   "drawIndex": 20,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 973,
+   "column": 26,
+   "src": "schema = apply_model_validators(schema, model_validators, 'outer')",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 2581,
+    "column": 5,
+    "qual": "apply_model_validators"
+   }
+  },
+  {
+   "drawIndex": 21,
+   "file": "pydantic/_internal/_model_construction.py",
+   "line": 397,
+   "column": 56,
+   "src": "Most of the collected information is then used by `collect_model_fields()` to perform checks.",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 22,
+   "file": "pydantic/_internal/_namespace_utils.py",
+   "line": 147,
+   "column": 38,
+   "src": "return NamespacesTuple(globalns, LazyLocalNamespace(*locals_list))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_namespace_utils.py",
+    "line": 68,
+    "column": 7,
+    "qual": "LazyLocalNamespace"
+   }
+  },
+  {
+   "drawIndex": 23,
+   "file": "pydantic/_internal/_discriminated_union.py",
+   "line": 307,
+   "column": 18,
+   "src": "self._set_unique_choice_for_values(choice, inferred_discriminator_values)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_discriminated_union.py",
+    "line": 494,
+    "column": 9,
+    "qual": "_ApplyInferredDiscriminator._set_unique_choice_for_values"
+   }
+  },
+  {
+   "drawIndex": 24,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 405,
+   "column": 60,
+   "src": "collections.abc.MutableSet: lambda self, obj: self._set_schema(Any),",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 518,
+    "column": 9,
+    "qual": "GenerateSchema._set_schema"
+   }
+  },
+  {
+   "drawIndex": 25,
+   "file": "pydantic/mypy.py",
+   "line": 903,
+   "column": 21,
+   "src": "args = self.get_field_arguments(",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/mypy.py",
+    "line": 1137,
+    "column": 9,
+    "qual": "PydanticModelTransformer.get_field_arguments"
+   }
+  },
+  {
+   "drawIndex": 26,
+   "file": "pydantic/types.py",
+   "line": 1787,
+   "column": 27,
+   "src": "strict_schema=get_secret_schema(strict=True),",
+   "label": "true",
+   "category": "N",
+   "target": {
+    "file": "pydantic/types.py",
+    "line": 1763,
+    "column": 13,
+    "qual": "_SecretField.__get_pydantic_core_schema__.get_secret_schema"
+   }
+  },
+  {
+   "drawIndex": 27,
+   "file": "pydantic/_internal/_validators.py",
+   "line": 381,
+   "column": 26,
+   "src": "normalized = _count_digits(num_digits - trailing_zeros, exponent + trailing_zeros)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_validators.py",
+    "line": 335,
+    "column": 5,
+    "qual": "_count_digits"
+   }
+  },
+  {
+   "drawIndex": 28,
+   "file": "pydantic/_internal/_model_construction.py",
+   "line": 383,
+   "column": 23,
+   "src": "model_post_init = get_attribute_from_bases(bases, 'model_post_init')",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_decorators.py",
+    "line": 306,
+    "column": 5,
+    "qual": "get_attribute_from_bases"
+   }
+  },
+  {
+   "drawIndex": 29,
+   "file": "pydantic/json_schema.py",
+   "line": 2974,
+   "column": 44,
+   "src": "alts.append(f'(?:0|[1-9][0-9]*)(?:{frac_part(decimal_places)})?')",
+   "label": "true",
+   "category": "N",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 2949,
+    "column": 9,
+    "qual": "_decimal_serialization_pattern.frac_part"
+   }
+  },
+  {
+   "drawIndex": 30,
+   "file": "pydantic/fields.py",
+   "line": 1531,
+   "column": 24,
+   "src": "return _fields.resolve_default_value(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_fields.py",
+    "line": 819,
+    "column": 5,
+    "qual": "resolve_default_value"
+   }
+  },
+  {
+   "drawIndex": 31,
+   "file": "pydantic/_internal/_discriminated_union.py",
+   "line": 368,
+   "column": 25,
+   "src": "return self._infer_discriminator_values_for_choice(choice['schema'], source_name=choice['cls'].__name__)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_discriminated_union.py",
+    "line": 321,
+    "column": 9,
+    "qual": "_ApplyInferredDiscriminator._infer_discriminator_values_for_choice"
+   }
+  },
+  {
+   "drawIndex": 32,
+   "file": "pydantic/json_schema.py",
+   "line": 2643,
+   "column": 19,
+   "src": "members = _deduplicate_schemas(members)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 3010,
+    "column": 5,
+    "qual": "_deduplicate_schemas"
+   }
+  },
+  {
+   "drawIndex": 33,
+   "file": "pydantic/json_schema.py",
+   "line": 397,
+   "column": 45,
+   "src": "json_schema = definitions_remapping.remap_json_schema(json_schema)",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 198,
+    "column": 9,
+    "qual": "_DefinitionsRemapping.remap_json_schema"
+   }
+  },
+  {
+   "drawIndex": 34,
+   "file": "pydantic/_internal/_discriminated_union.py",
+   "line": 355,
+   "column": 41,
+   "src": "subchoice_values = self._infer_discriminator_values_for_choice(subchoice_schema, source_name=None)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_discriminated_union.py",
+    "line": 321,
+    "column": 9,
+    "qual": "_ApplyInferredDiscriminator._infer_discriminator_values_for_choice"
+   }
+  },
+  {
+   "drawIndex": 35,
+   "file": "pydantic/_internal/_utils.py",
+   "line": 73,
+   "column": 5,
+   "src": "can_be_positional(params['a'])",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 36,
+   "file": "pydantic/root_model.py",
+   "line": 74,
+   "column": 9,
+   "src": "def model_construct(cls, root: RootModelRootType, _fields_set: set[str] | None = None) -> Self:  # type: ignore",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 37,
+   "file": "pydantic/main.py",
+   "line": 636,
+   "column": 67,
+   "src": "param_names = [param if isinstance(param, str) else _repr.display_as_type(param) for param in params]",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_repr.py",
+    "line": 90,
+    "column": 5,
+    "qual": "display_as_type"
+   }
+  },
+  {
+   "drawIndex": 38,
+   "file": "pydantic/types.py",
+   "line": 1446,
+   "column": 15,
+   "src": "class ConstrainedJsonModel(BaseModel):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 39,
+   "file": "pydantic/_internal/_generics.py",
+   "line": 499,
+   "column": 31,
+   "src": "return _generic_cache_get(_early_cache_key(parent, typevar_values))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_generics.py",
+    "line": 550,
+    "column": 5,
+    "qual": "_early_cache_key"
+   }
+  },
+  {
+   "drawIndex": 40,
+   "file": "pydantic/mypy.py",
+   "line": 822,
+   "column": 41,
+   "src": "alias, has_dynamic_alias = self.get_alias_info(stmt)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/mypy.py",
+    "line": 1083,
+    "column": 9,
+    "qual": "PydanticModelTransformer.get_alias_info"
+   }
+  },
+  {
+   "drawIndex": 41,
+   "file": "pydantic/_internal/_decorators.py",
+   "line": 437,
+   "column": 46,
+   "src": "res.computed_fields.update({k: v.bind_to_cls(typ, cls_ref()) for k, v in existing.computed_fields.items()})",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "pydantic/_internal/_decorators.py",
+    "line": 222,
+    "column": 9,
+    "qual": "Decorator.bind_to_cls"
+   }
+  },
+  {
+   "drawIndex": 42,
+   "file": "pydantic/_internal/_fields.py",
+   "line": 114,
+   "column": 17,
+   "src": "BaseModel = import_cached_base_model()",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_import_utils.py",
+    "line": 10,
+    "column": 5,
+    "qual": "import_cached_base_model"
+   }
+  },
+  {
+   "drawIndex": 43,
+   "file": "pydantic/alias_generators.py",
+   "line": 39,
+   "column": 13,
+   "src": "camel = to_pascal(snake)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/alias_generators.py",
+    "line": 12,
+    "column": 5,
+    "qual": "to_pascal"
+   }
+  },
+  {
+   "drawIndex": 44,
+   "file": "pydantic/_internal/_typing_extra.py",
+   "line": 85,
+   "column": 23,
+   "src": "if typing_objects.is_annotated(origin):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 45,
+   "file": "pydantic/fields.py",
+   "line": 603,
+   "column": 19,
+   "src": "raise PydanticForbiddenQualifier(e.qualifier, annotation)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/errors.py",
+    "line": 143,
+    "column": 7,
+    "qual": "PydanticForbiddenQualifier"
+   }
+  },
+  {
+   "drawIndex": 46,
+   "file": "pydantic/_internal/_discriminated_union.py",
+   "line": 217,
+   "column": 34,
+   "src": "schema = core_schema.union_schema([schema])",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 47,
+   "file": "pydantic/main.py",
+   "line": 971,
+   "column": 41,
+   "src": "dict.fromkeys(_generics.iter_contained_typevars(typevars_map.values()))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_generics.py",
+    "line": 192,
+    "column": 5,
+    "qual": "iter_contained_typevars"
+   }
+  },
+  {
+   "drawIndex": 48,
+   "file": "pydantic/types.py",
+   "line": 804,
+   "column": 11,
+   "src": "class Foo(BaseModel):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 49,
+   "file": "pydantic/json_schema.py",
+   "line": 863,
+   "column": 21,
+   "src": "return self._common_temporal_schema('date', self._config.ser_json_temporal)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 904,
+    "column": 9,
+    "qual": "GenerateJsonSchema._common_temporal_schema"
+   }
+  },
+  {
+   "drawIndex": 50,
+   "file": "pydantic/_internal/_model_construction.py",
+   "line": 252,
+   "column": 17,
+   "src": "complete_model_class(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_model_construction.py",
+    "line": 546,
+    "column": 5,
+    "qual": "complete_model_class"
+   }
+  },
+  {
+   "drawIndex": 51,
+   "file": "pydantic/experimental/pipeline.py",
+   "line": 387,
+   "column": 17,
+   "src": "s = _apply_step(step, s, handler, source_type)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/experimental/pipeline.py",
+    "line": 415,
+    "column": 5,
+    "qual": "_apply_step"
+   }
+  },
+  {
+   "drawIndex": 52,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 467,
+   "column": 57,
+   "src": "pathlib.PureWindowsPath: lambda self, obj: self._path_schema(",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 626,
+    "column": 9,
+    "qual": "GenerateSchema._path_schema"
+   }
+  },
+  {
+   "drawIndex": 53,
+   "file": "pydantic/_internal/_validators.py",
+   "line": 73,
+   "column": 20,
+   "src": "return _import_string_logic(value)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_validators.py",
+    "line": 81,
+    "column": 5,
+    "qual": "_import_string_logic"
+   }
+  },
+  {
+   "drawIndex": 54,
+   "file": "pydantic/type_adapter.py",
+   "line": 533,
+   "column": 31,
+   "src": "return self.validator.get_default_value(strict=strict, context=context)",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 55,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 390,
+   "column": 62,
+   "src": "datetime.timedelta: _copy_schema_handler(core_schema.timedelta_schema()),",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 56,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 708,
+   "column": 43,
+   "src": "python_schema=core_schema.is_instance_schema(mapped_origin),",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 57,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 1206,
+   "column": 25,
+   "src": "return self._typed_dict_schema(obj, origin)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 1407,
+    "column": 9,
+    "qual": "GenerateSchema._typed_dict_schema"
+   }
+  },
+  {
+   "drawIndex": 58,
+   "file": "pydantic/networks.py",
+   "line": 439,
+   "column": 19,
+   "src": "print(mhu.hosts())",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 59,
+   "file": "pydantic/json_schema.py",
+   "line": 2009,
+   "column": 46,
+   "src": "field_schema['title'] = self.get_title_from_name(name)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 2386,
+    "column": 9,
+    "qual": "GenerateJsonSchema.get_title_from_name"
+   }
+  },
+  {
+   "drawIndex": 60,
+   "file": "pydantic/_internal/_type_refs.py",
+   "line": 128,
+   "column": 25,
+   "src": "return f'{type_ref}{_args_ref(get_args(type_))}'",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_type_refs.py",
+    "line": 19,
+    "column": 5,
+    "qual": "_args_ref"
+   }
+  },
+  {
+   "drawIndex": 61,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 577,
+   "column": 51,
+   "src": "json_schema = handler(core_schema.enum_schema(enum_type, cases, sub_type=sub_type, ref=enum_ref))",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 62,
+   "file": "pydantic/type_adapter.py",
+   "line": 285,
+   "column": 30,
+   "src": "self.validator = create_schema_validator(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/plugin/_schema_validator.py",
+    "line": 21,
+    "column": 5,
+    "qual": "create_schema_validator"
+   }
+  },
+  {
+   "drawIndex": 63,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 559,
+   "column": 39,
+   "src": "enum_schema = core_schema.enum_schema(",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 64,
+   "file": "pydantic/config.py",
+   "line": 532,
+   "column": 11,
+   "src": "class Transaction(BaseModel):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 65,
+   "file": "pydantic/types.py",
+   "line": 2924,
+   "column": 11,
+   "src": "class ThanksgivingDinner(BaseModel):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 66,
+   "file": "pydantic/_internal/_decorators.py",
+   "line": 642,
+   "column": 11,
+   "src": "sig = signature_no_eval(serializer)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_typing_extra.py",
+    "line": 440,
+    "column": 5,
+    "qual": "signature_no_eval"
+   }
+  },
+  {
+   "drawIndex": 67,
+   "file": "pydantic/types.py",
+   "line": 1475,
+   "column": 13,
+   "src": "ConstrainedJsonModel(json_obj='[\"a\", \"b\"]')",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 68,
+   "file": "pydantic/json_schema.py",
+   "line": 596,
+   "column": 27,
+   "src": "json_schema = populate_defs(schema, json_schema)",
+   "label": "true",
+   "category": "N",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 480,
+    "column": 13,
+    "qual": "GenerateJsonSchema._generate_inner.populate_defs"
+   }
+  },
+  {
+   "drawIndex": 69,
+   "file": "pydantic/types.py",
+   "line": 1063,
+   "column": 22,
+   "src": "bar: condecimal(strict=True, allow_inf_nan=True)",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 70,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 2320,
+   "column": 36,
+   "src": "core_metadata = schema.setdefault('metadata', {})",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 71,
+   "file": "pydantic/types.py",
+   "line": 925,
+   "column": 15,
+   "src": "class ImportThings(BaseModel):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 72,
+   "file": "pydantic/types.py",
+   "line": 2883,
+   "column": 48,
+   "src": "metadata = cast('CoreMetadata', schema.setdefault('metadata', {}))",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 73,
+   "file": "pydantic/types.py",
+   "line": 2851,
+   "column": 32,
+   "src": "ThanksgivingDinner(dessert=ApplePie(time_to_cook=60, num_ingredients=8, fruit='apple'))",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 74,
+   "file": "pydantic/main.py",
+   "line": 79,
+   "column": 83,
+   "src": "while other threads may be reading them to perform validation/serialization), so `model_rebuild()`",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 75,
+   "file": "pydantic/json_schema.py",
+   "line": 2089,
+   "column": 49,
+   "src": "argument_schema['title'] = self.get_title_from_name(name)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 2386,
+    "column": 9,
+    "qual": "GenerateJsonSchema.get_title_from_name"
+   }
+  },
+  {
+   "drawIndex": 76,
+   "file": "pydantic/type_adapter.py",
+   "line": 360,
+   "column": 21,
+   "src": "return self._init_core_attrs(ns_resolver=ns_resolver, force=True, raise_errors=raise_errors)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/type_adapter.py",
+    "line": 227,
+    "column": 9,
+    "qual": "TypeAdapter._init_core_attrs"
+   }
+  },
+  {
+   "drawIndex": 77,
+   "file": "pydantic/_internal/_decorators.py",
+   "line": 615,
+   "column": 16,
+   "src": "info_arg = _serializer_info_arg(mode, count_positional_required_params(sig))",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_decorators.py",
+    "line": 653,
+    "column": 5,
+    "qual": "_serializer_info_arg"
+   }
+  },
+  {
+   "drawIndex": 78,
+   "file": "pydantic/types.py",
+   "line": 2409,
+   "column": 11,
+   "src": "class MyEncoder(EncoderProtocol):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 79,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 1791,
+   "column": 25,
+   "src": "return self._union_is_subclass_schema(type_param)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 1765,
+    "column": 9,
+    "qual": "GenerateSchema._union_is_subclass_schema"
+   }
+  },
+  {
+   "drawIndex": 80,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 743,
+   "column": 28,
+   "src": "return core_schema.is_instance_schema(tp)",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 81,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 452,
+   "column": 51,
+   "src": "collections.abc.MutableMapping, *self._get_first_two_args_or_any(obj)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 1066,
+    "column": 9,
+    "qual": "GenerateSchema._get_first_two_args_or_any"
+   }
+  },
+  {
+   "drawIndex": 82,
+   "file": "pydantic/json_schema.py",
+   "line": 1119,
+   "column": 21,
+   "src": "return self._common_set_schema(schema)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 1132,
+    "column": 9,
+    "qual": "GenerateJsonSchema._common_set_schema"
+   }
+  },
+  {
+   "drawIndex": 83,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 1375,
+   "column": 26,
+   "src": "ref = _type_refs.type_alias_type_ref(obj)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_type_refs.py",
+    "line": 115,
+    "column": 5,
+    "qual": "type_alias_type_ref"
+   }
+  },
+  {
+   "drawIndex": 84,
+   "file": "pydantic/_internal/_generics.py",
+   "line": 200,
+   "column": 10,
+   "src": "elif is_model_class(v):",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_utils.py",
+    "line": 93,
+    "column": 5,
+    "qual": "is_model_class"
+   }
+  },
+  {
+   "drawIndex": 85,
+   "file": "pydantic/json_schema.py",
+   "line": 2214,
+   "column": 49,
+   "src": "argument_schema['title'] = self.get_title_from_name(name)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 2386,
+    "column": 9,
+    "qual": "GenerateJsonSchema.get_title_from_name"
+   }
+  },
+  {
+   "drawIndex": 86,
+   "file": "pydantic/json_schema.py",
+   "line": 1607,
+   "column": 32,
+   "src": "json_schema = self._named_required_fields_schema(named_required_fields)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 1646,
+    "column": 9,
+    "qual": "GenerateJsonSchema._named_required_fields_schema"
+   }
+  },
+  {
+   "drawIndex": 87,
+   "file": "pydantic/_internal/_utils.py",
+   "line": 176,
+   "column": 9,
+   "src": ">>> all_identical([a, b, [a]], [a, b, [a]])  # new list object, while \"equal\" is not \"identical\"",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 88,
+   "file": "pydantic/_internal/_model_construction.py",
+   "line": 625,
+   "column": 9,
+   "src": "set_model_mocks(cls)",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_mock_val_ser.py",
+    "line": 160,
+    "column": 5,
+    "qual": "set_model_mocks"
+   }
+  },
+  {
+   "drawIndex": 89,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 427,
+   "column": 46,
+   "src": "pathlib.Path: lambda self, obj: self._path_schema(obj, Any),",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 626,
+    "column": 9,
+    "qual": "GenerateSchema._path_schema"
+   }
+  },
+  {
+   "drawIndex": 90,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 685,
+   "column": 28,
+   "src": "return core_schema.deque_schema(self.generate_schema(items_type))",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 91,
+   "file": "pydantic/types.py",
+   "line": 1613,
+   "column": 13,
+   "src": "print(m.model_dump_json())",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 92,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 1091,
+   "column": 25,
+   "src": "return self._literal_schema(obj)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/_internal/_generate_schema.py",
+    "line": 1394,
+    "column": 9,
+    "qual": "GenerateSchema._literal_schema"
+   }
+  },
+  {
+   "drawIndex": 93,
+   "file": "pydantic/dataclasses.py",
+   "line": 145,
+   "column": 20,
+   "src": "decorators.update_from_config(config_wrapper)",
+   "label": "true",
+   "category": "K",
+   "target": {
+    "file": "pydantic/_internal/_decorators.py",
+    "line": 465,
+    "column": 9,
+    "qual": "DecoratorInfos.update_from_config"
+   }
+  },
+  {
+   "drawIndex": 94,
+   "file": "pydantic/json_schema.py",
+   "line": 750,
+   "column": 37,
+   "src": "core_schema.float_schema(",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 95,
+   "file": "pydantic/functional_serializers.py",
+   "line": 243,
+   "column": 11,
+   "src": "class StudentModel(BaseModel):",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 96,
+   "file": "pydantic/types.py",
+   "line": 2008,
+   "column": 33,
+   "src": "core_schema.str_schema(pattern=cls.byte_string_pattern),",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 97,
+   "file": "pydantic/_internal/_namespace_utils.py",
+   "line": 38,
+   "column": 9,
+   "src": "def eval_type(typ: type[Any], ns: NamespacesTuple) -> None:",
+   "label": "false",
+   "category": "-"
+  },
+  {
+   "drawIndex": 98,
+   "file": "pydantic/types.py",
+   "line": 746,
+   "column": 27,
+   "src": "yield _fields.pydantic_general_metadata(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_fields.py",
+    "line": 82,
+    "column": 5,
+    "qual": "pydantic_general_metadata"
+   }
+  },
+  {
+   "drawIndex": 99,
+   "file": "pydantic/_internal/_generate_schema.py",
+   "line": 762,
+   "column": 41,
+   "src": "return _discriminated_union.apply_discriminator(",
+   "label": "true",
+   "category": "D",
+   "target": {
+    "file": "pydantic/_internal/_discriminated_union.py",
+    "line": 33,
+    "column": 5,
+    "qual": "apply_discriminator"
+   }
+  },
+  {
+   "drawIndex": 100,
+   "file": "pydantic/json_schema.py",
+   "line": 2509,
+   "column": 25,
+   "src": "defs_ref = self.get_defs_ref(core_mode_ref)",
+   "label": "true",
+   "category": "S",
+   "target": {
+    "file": "pydantic/json_schema.py",
+    "line": 2445,
+    "column": 9,
+    "qual": "GenerateJsonSchema.get_defs_ref"
+   }
+  }
+ ]
+}
