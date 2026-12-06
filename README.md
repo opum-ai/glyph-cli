@@ -651,6 +651,7 @@ same.
   tag `measure/python-blind-2026-11-28` (commit `f9774b29`). Recall is the share of the 62 labelled sites the index resolves to
   the labelled target; precision is the share of emitted edges that are labelled
   true. Both are site-level, with a Wilson interval beside recall.
+  attrs was scored from the saved index of an earlier diagnostic run, passed with `--index` (index sha256 `89a73220a27fb5800d80957a0199c563f0c8f3d64291d0ad76a1ec3982fd1684`); its result record does not name the analyzer build that produced that index, while the luigi and pydantic records carry the frozen dist's sha256 above.
 
 | repository | recall | Wilson lower | precision |
 |---|---|---|---|
